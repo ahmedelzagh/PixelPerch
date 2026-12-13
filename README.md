@@ -236,6 +236,7 @@ files is sent.
 | LRCLIB | while music plays, with "Synced lyrics" on (off at first) | the song's title and artist |
 | Your calendar's service (Google Calendar, Outlook, Todoist) | every half hour, once you pasted its link in Settings, Calendar | a request for that calendar, by its link |
 | Google | only when you pick "Search the web for …" | the words you typed |
+| GitHub | when you open Project page/Support or manually download a release | the page or file you requested |
 
 As with any website, these services see your internet address. The whole
 [privacy page](PRIVACY.md) is short, too.
