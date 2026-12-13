@@ -106,7 +106,7 @@ pub enum SortBy {
 #[serde(default, deny_unknown_fields)]
 pub struct General {
     pub start_with_windows: bool,
-    /// Look for new versions on GitHub.
+    /// Kept so older config files still load; updates are manual.
     pub updates: bool,
     /// The tray (notification area) icon. Off: the commands it offers stay on
     /// the dock's right-click menu.

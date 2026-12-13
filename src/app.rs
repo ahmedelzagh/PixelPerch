@@ -44,9 +44,8 @@ use crate::taskbar::{self, clock};
 use crate::tools::{self, News, capture, picker::{self, Picked, Picker}};
 use crate::ui::hit::{Action, HitRegion, drag_action, drag_out, hit_test};
 use crate::ui::painter::{Painter, TextCache, TextStyle, draw_on};
-use crate::ui::tabs::{TAB_ROW_HEIGHT, TabWheel, draw_tabs, draw_update, step_tab};
+use crate::ui::tabs::{TAB_ROW_HEIGHT, TabWheel, draw_tabs, step_tab};
 use crate::ui::touch::{self, Lift, TouchDrag};
-use crate::update::{self, Finished, Status};
 use crate::window::tray::{Tray, TrayCommand};
 use crate::window::hotkeys::{Hotkeys, JOBS, Job, Refused};
 use crate::window::{foreground, overlay};
@@ -71,7 +70,6 @@ const TIMER_PREVIEW: usize = 8;
 /// The island closes before a screenshot asked for in it.
 const TIMER_SHOT: usize = 9;
 const SHOT_WAIT_MS: u32 = 450;
-const GLYPH_UPDATE: char = '\u{E896}';
 const GLYPH_BELL_OFF: char = '\u{E7ED}';
 /// Windows have settled after another one came to the front.
 const TIMER_SETTLE: usize = 11;
@@ -385,11 +383,6 @@ impl App {
         }
         app.apply_autostart();
         app.look_at_wallpaper(false);
-        match update::finish() {
-            Some(Finished::New) => app.note(GLYPH_UPDATE, tr("Updated"), &trf("This is PixelPerch {}", &[&env!("CARGO_PKG_VERSION")])),
-            Some(Finished::Not) => app.push_popup(PopupKind::Error(tr("The update couldn't be put in place. Nothing has changed.").into())),
-            None => {}
-        }
         Ok(app)
     }
 
@@ -441,7 +434,6 @@ impl App {
         }
         self.update_volume_keys();
         self.update_daily();
-        update::sync(self.cfg.current.general.updates, &self.tx);
         self.update_hotkeys();
         if !self.cfg.current.preview.enabled {
             self.preview = None;
@@ -824,9 +816,6 @@ impl App {
             match size {
                 SizeClass::Expanded => {
                     let area = draw_tabs(p, full, &order, order[active], &mut hits);
-                    if matches!(update::status(), Status::Ready(_)) {
-                        draw_update(p, full, order.len(), &mut hits);
-                    }
                     panels[active].draw(p, area, &mut hits);
                 }
                 SizeClass::Slim => {
@@ -1113,10 +1102,6 @@ impl App {
                 // Clicked to search: type at once.
                 *id == PanelId::Search && self.with_active(|p, ctx| p.on_action(&Action::Search(SearchAction::Focus), ctx))
             }
-            Action::Update => {
-                self.install_update();
-                false
-            }
             #[allow(unreachable_patterns)]
             a => self.with_active(|p, ctx| p.on_action(a, ctx)),
         };
@@ -1167,7 +1152,6 @@ impl App {
                 crate::ui::app_icons::add(&self.dev, aumid, size, &pixels);
                 self.redraw();
             }
-            AppEvent::Update(s) => self.on_update(s),
             AppEvent::Identity(ref how) => {
                 self.on_identity(how);
                 self.route_to_panels(&e);
@@ -1483,7 +1467,6 @@ impl App {
                 self.quit();
             },
             TrayCommand::Quit => self.quit(),
-            TrayCommand::Update => self.install_update(),
             TrayCommand::ShowWindowsTaskbar => match crate::settings::edit::save_key("taskbar", "enabled", "false") {
                 // Act at once; the config watcher's reload then finds nothing to change.
                 Ok(cfg) => taskbar::sync(&cfg, &self.dev, &self.tx),
@@ -1493,26 +1476,6 @@ impl App {
                 }
             },
         }
-    }
-
-    /// The setup takes over, and starts the new version.
-    fn install_update(&mut self) {
-        match update::install() {
-            Ok(()) => self.quit(),
-            Err(e) => self.push_popup(PopupKind::Error(e)),
-        }
-    }
-
-    fn on_update(&mut self, s: Status) {
-        let version = match &s {
-            Status::Ready(o) => o.version.clone(),
-            _ => String::new(),
-        };
-        if update::note(s) {
-            self.note(GLYPH_UPDATE, tr("Update ready"), &trf("{}: open the island and click Update", &[&version]));
-        }
-        crate::settings::window::refresh();
-        self.redraw();
     }
 
     /// Notifications were set up, or not.
@@ -1534,7 +1497,7 @@ impl App {
 
     /// The tray icon's menu, at the cursor.
     fn show_app_menu(&mut self) {
-        if let Some(cmd) = self.tray.show_menu(self.paused, taskbar::enabled(), matches!(update::status(), Status::Ready(_)), crate::window::tray::wants_dark_menu(self.cfg.current.active_theme())) {
+        if let Some(cmd) = self.tray.show_menu(self.paused, taskbar::enabled(), crate::window::tray::wants_dark_menu(self.cfg.current.active_theme())) {
             self.run_tray(cmd);
         }
     }

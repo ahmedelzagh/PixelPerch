@@ -57,7 +57,6 @@ Caps Lock	Caps Lock
 Cast	캐스트
 Change	변경
 Changing…	변경 중…
-Check for updates	업데이트 확인
 Checking the link…	링크 확인 중…
 Choose files	파일 선택
 City	도시
@@ -161,7 +160,6 @@ General	일반
 Get LibreOffice	LibreOffice 받기
 Getting today's pictures…	오늘의 사진 가져오는 중…
 Ghibli	Ghibli
-GitHub couldn't be asked	GitHub에 확인할 수 없습니다
 Glass	유리
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook, Todoist의 비공개 링크로
 Graphite	그래파이트
@@ -189,8 +187,6 @@ Images	이미지
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	파일 탐색기와 바탕 화면에서 사용, 화살표 키로 이동, Space 또는 Esc로 닫기
 In {} days	{}일 후
 Install	설치
-Install and restart	설치 후 다시 시작
-Install update	업데이트 설치
 Installed apps	설치된 앱
 Installing. Windows asks for your permission for notifications…	설치 중입니다. Windows에서 알림 권한을 요청합니다…
 Installing…	설치 중…
@@ -226,7 +222,6 @@ Live captions	실시간 자막
 Loading controls…	컨트롤 불러오는 중…
 Location	위치
 Lock screen	잠금 화면
-Look for updates	업데이트 찾기
 Looking outside…	바깥 날씨 확인 중…
 Looking…	찾는 중…
 Looking… Windows may ask for your location first	찾는 중… Windows에서 먼저 위치를 물을 수 있습니다
@@ -321,7 +316,6 @@ Office couldn't be started	Office를 시작할 수 없습니다
 Office couldn't convert that file	Office에서 이 파일을 변환할 수 없습니다
 Office took too long	Office가 너무 오래 걸렸습니다
 On	켬
-On GitHub, every 10 minutes; they are installed when you say so	GitHub에서 10분마다 확인하며, 원할 때 설치됩니다
 On the island, 10 minutes before each one starts	각 일정 시작 10분 전에 아일랜드에 표시
 On the left, under “Settings for my calendars”, pick a calendar.	왼쪽의 “내 캘린더의 설정”에서 캘린더를 선택하세요.
 One moment	잠시만 기다려 주세요
@@ -441,7 +435,6 @@ Start	시작
 Start settings	시작 설정
 Start with Windows	Windows와 함께 시작
 Startup apps	시작 앱
-Startup, updates and where the island shows	시작, 업데이트, 아일랜드 표시 위치
 Sticky keys	고정 키
 Sticky keys aren't available	고정 키를 사용할 수 없습니다
 Stopped; the rest wasn't converted	중지됨. 나머지는 변환되지 않았습니다
@@ -477,8 +470,6 @@ The link didn't answer: check the internet connection, or copy it again.	링크�
 The notch already shows the time when nothing is playing	재생 중인 항목이 없으면 노치에 이미 시간이 표시됩니다
 The picture service didn't answer	사진 서비스가 응답하지 않습니다
 The shelf is full	선반이 가득 찼습니다
-The update couldn't be put in place. Nothing has changed.	업데이트를 적용할 수 없습니다. 변경된 내용은 없습니다.
-The update is being fetched again	업데이트를 다시 받는 중입니다
 The weather service didn't answer	날씨 서비스가 응답하지 않습니다
 The window couldn't be opened.	창을 열 수 없습니다.
 Theme	테마
@@ -487,7 +478,6 @@ Themes	테마
 Then go to another folder or app and drag them out again	그런 다음 다른 폴더나 앱으로 가서 다시 끌어 놓으세요
 There is no room for the pictures	사진을 저장할 공간이 없습니다
 There is no room to work in	작업할 공간이 없습니다
-There is no update	업데이트가 없습니다
 There is no wallpaper of your own to go back to	되돌릴 기존 배경 화면이 없습니다
 These never pop up	팝업으로 표시되지 않는 앱
 Thin line	얇은 선
@@ -496,8 +486,6 @@ This file can't be made into that format	이 파일은 해당 형식으로 변�
 This file can't be read: {}	이 파일을 읽을 수 없습니다: {}
 This file couldn't be converted	이 파일을 변환할 수 없습니다
 This file isn't whole ({} names)	이 파일이 완전하지 않습니다(이름 {}개)
-This is PixelPerch {}	PixelPerch {}입니다
-This is the newest	최신 버전입니다
 This needs Microsoft Office or LibreOffice	Microsoft Office 또는 LibreOffice가 필요합니다
 Thunderstorm	뇌우
 Time's up	시간 종료
@@ -529,11 +517,6 @@ Unread badges	읽지 않음 배지
 Until {}	{}까지
 Untitled window	제목 없는 창
 Up to 8 calendars can be followed.	캘린더는 최대 8개까지 추가할 수 있습니다.
-Update	업데이트
-Update ready	업데이트 준비됨
-Updated	업데이트됨
-Updates	업데이트
-Updates come from the Microsoft Store	업데이트는 Microsoft Store에서 제공됩니다
 Use PixelPerch's taskbar	PixelPerch 작업 표시줄 사용
 VPN	VPN
 Version {}	버전 {}
@@ -598,7 +581,6 @@ min	분
 not on this PC yet	아직 이 PC에 없음
 now	방금
 permission wasn't given	권한이 부여되지 않음
-there is no app to update	업데이트할 앱이 없음
 under 1 min	1분 미만
 {} PDFs	PDF {}개
 {} a day	하루 {}
@@ -611,7 +593,6 @@ under 1 min	1분 미만
 {} h	{}시간
 {} h {} min	{}시간 {}분
 {} is out of range	{}이(가) 범위를 벗어났습니다
-{} is ready	{} 준비됨
 {} is taken by another app. Pick other keys in Settings, Tabs.	{}은(는) 다른 앱에서 사용 중입니다. 설정의 탭에서 다른 키를 선택하세요.
 {} min	{}분
 {} more, scroll here	{}개 더 있음, 여기서 스크롤
@@ -623,7 +604,6 @@ under 1 min	1분 미만
 {} videos	동영상 {}개
 {} — {} windows	{} — 창 {}개
 {}, feels like {}	{}, 체감 {}
-{}: open the island and click Update	{}: 아일랜드를 열고 업데이트를 클릭하세요
 {}d	{}일
 {}h	{}시간
 {}m	{}분
@@ -691,3 +671,5 @@ Which assistants the AI tab shows	AI 탭에 표시할 어시스턴트
 Pop up when Windows' banners are off	Windows 배너가 꺼져 있어도 팝업
 Turn off an app's banners in Windows to see it only here	앱의 배너를 Windows에서 끄면 여기에서만 표시됩니다
 Support PixelPerch	PixelPerch 후원하기
+About	정보
+Startup and where the island shows	시작 및 아일랜드 표시 위치

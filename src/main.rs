@@ -36,7 +36,6 @@ mod search;
 mod taskmgr;
 mod tools;
 mod ui;
-mod update;
 mod wallpaper;
 mod widgets;
 mod window;
@@ -82,10 +81,13 @@ fn run() -> Result<()> {
     }
     // The words' language, for the setup window too.
     i18n::apply(&app::load_startup_config().0.general.language);
-    // Installing, updating, removing.
+    // Installing and removing.
     let exe = std::env::current_exe().unwrap_or_default();
     if let Some(job) = setup::job(&exe, &args[1.min(args.len())..]) {
         std::process::exit(setup::run(job));
+    }
+    if !store::STORE && let Some(dir) = exe.parent() {
+        setup::install::tidy(dir);
     }
     let settings = args.iter().any(|a| a == "--settings");
     unsafe {

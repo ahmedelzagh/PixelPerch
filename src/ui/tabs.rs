@@ -1,11 +1,9 @@
 //! The row of panel tabs at the top of the expanded island.
 
-use crate::i18n::tr;
 use crate::layout::RectF;
 use crate::panels::PanelId;
 use crate::ui::hit::{Action, HitRegion};
-use crate::config::Rgba;
-use crate::ui::painter::{Align, Painter, TextStyle};
+use crate::ui::painter::Painter;
 
 pub const TAB_ROW_HEIGHT: f32 = 40.0;
 const TAB_SIZE: f32 = 32.0;
@@ -13,43 +11,12 @@ const TAB_SIZE: f32 = 32.0;
 const PANEL_INSET: f32 = 16.0;
 const TAB_GAP: f32 = 4.0;
 
-/// Kept free on both sides of the tabs: an arrow to update with fits there.
-const SIDE: f32 = 44.0;
-
-const UPDATE_W: f32 = 64.0;
-const ARROW_W: f32 = 24.0;
-const INK: Rgba = Rgba(0x10, 0x10, 0x12, 0xFF);
-
 /// Where `tabs` tabs go: the first one's left edge, and how far it is from
 /// one to the next. Many move closer together.
 fn row(full: RectF, tabs: usize) -> (f32, f32) {
     let n = tabs.max(1) as f32;
-    let step = ((full.w - 2.0 * SIDE) / n).min(TAB_SIZE + TAB_GAP);
+    let step = (full.w / n).min(TAB_SIZE + TAB_GAP);
     (full.x + (full.w - n * step) / 2.0, step)
-}
-
-/// The update button's place right of `tabs` tabs: a word, or only an arrow
-/// where there is little room.
-fn update_place(full: RectF, tabs: usize, word_w: f32) -> RectF {
-    let free = row(full, tabs).0 - full.x - 14.0;
-    let wide = word_w.max(UPDATE_W);
-    let w = if free >= wide + 4.0 { wide } else { ARROW_W };
-    RectF { x: full.x + full.w - 14.0 - w, y: full.y + 11.0, w, h: 24.0 }
-}
-
-/// A new version can be put in place.
-pub fn draw_update(p: &mut Painter, full: RectF, tabs: usize, hits: &mut Vec<HitRegion>) {
-    let st = TextStyle { size: 11.5, weight: 700, color: INK, align: Align::Center, ..TextStyle::default() };
-    let word = tr("Update");
-    let r = update_place(full, tabs, p.text_width(word, &st).ceil() + 20.0);
-    let accent = p.theme.accent;
-    p.round_rect(r, r.h / 2.0, accent);
-    if r.w < UPDATE_W {
-        p.icon('\u{E896}', r, 11.0, INK);
-    } else {
-        p.text(word, r, &st);
-    }
-    hits.push(HitRegion { rect: r, action: Action::Update, drag: false });
 }
 
 /// Draws tab icons centred in the top row (the active one bright with a dot
@@ -108,21 +75,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_update_button_stays_clear_of_the_tabs() {
+    fn tabs_stay_inside_the_row_and_remain_centered() {
         let full = |w| RectF { x: 0.0, y: 0.0, w, h: 260.0 };
         for (w, n) in [(560.0, 14), (520.0, 14), (800.0, 14), (520.0, 6), (520.0, 1)] {
             let (x, step) = row(full(w), n);
-            let r = update_place(full(w), n, UPDATE_W);
-            assert!(r.x >= x + n as f32 * step && r.x + r.w <= w, "{w} {n}");
+            assert!(x >= 0.0 && x + n as f32 * step <= w, "{w} {n}");
+            assert!((x - (w - n as f32 * step) / 2.0).abs() < 0.01, "{w} {n}");
         }
-        assert_eq!(update_place(full(560.0), 6, UPDATE_W).w, UPDATE_W);
     }
 
     #[test]
     fn many_tabs_move_together_and_few_dont_spread() {
         let full = RectF { x: 10.0, y: 0.0, w: 520.0, h: 260.0 };
         let (x, step) = row(full, 14);
-        assert!(step > 28.0 && step < TAB_SIZE && x >= 10.0 + SIDE);
+        assert!(step > 28.0 && step < TAB_SIZE && x >= 10.0);
         assert_eq!(row(full, 4).1, TAB_SIZE + TAB_GAP);
     }
 

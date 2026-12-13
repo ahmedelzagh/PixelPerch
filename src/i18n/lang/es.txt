@@ -57,7 +57,6 @@ Caps Lock	Bloq Mayús
 Cast	Transmitir
 Change	Cambiar
 Changing…	Cambiando…
-Check for updates	Buscar actualizaciones
 Checking the link…	Comprobando el vínculo…
 Choose files	Elegir archivos
 City	Ciudad
@@ -161,7 +160,6 @@ General	General
 Get LibreOffice	Obtener LibreOffice
 Getting today's pictures…	Obteniendo las imágenes de hoy…
 Ghibli	Ghibli
-GitHub couldn't be asked	No se pudo consultar GitHub
 Glass	Cristal
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook o Todoist, con su vínculo secreto
 Graphite	Grafito
@@ -189,8 +187,6 @@ Images	Imágenes
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	En el Explorador y el escritorio; las flechas avanzan, Espacio o Esc cierra
 In {} days	En {} días
 Install	Instalar
-Install and restart	Instalar y reiniciar
-Install update	Instalar actualización
 Installed apps	Aplicaciones instaladas
 Installing. Windows asks for your permission for notifications…	Instalando. Windows te pide permiso para las notificaciones…
 Installing…	Instalando…
@@ -226,7 +222,6 @@ Live captions	Subtítulos en directo
 Loading controls…	Cargando controles…
 Location	Ubicación
 Lock screen	Pantalla de bloqueo
-Look for updates	Comprobar actualizaciones
 Looking outside…	Mirando fuera…
 Looking…	Buscando…
 Looking… Windows may ask for your location first	Buscando… Windows puede pedirte tu ubicación antes
@@ -321,7 +316,6 @@ Office couldn't be started	No se pudo iniciar Office
 Office couldn't convert that file	Office no pudo convertir ese archivo
 Office took too long	Office tardó demasiado
 On	Activado
-On GitHub, every 10 minutes; they are installed when you say so	En GitHub, cada 10 minutos; se instalan cuando tú digas
 On the island, 10 minutes before each one starts	En la isla, 10 minutos antes de que empiece cada uno
 On the left, under “Settings for my calendars”, pick a calendar.	A la izquierda, en “Configuración de mis calendarios”, elige un calendario.
 One moment	Un momento
@@ -441,7 +435,6 @@ Start	Inicio
 Start settings	Configuración de Inicio
 Start with Windows	Iniciar con Windows
 Startup apps	Aplicaciones de arranque
-Startup, updates and where the island shows	Inicio, actualizaciones y dónde aparece la isla
 Sticky keys	Teclas especiales
 Sticky keys aren't available	Las teclas especiales no están disponibles
 Stopped; the rest wasn't converted	Detenido; el resto no se convirtió
@@ -477,8 +470,6 @@ The link didn't answer: check the internet connection, or copy it again.	El vín
 The notch already shows the time when nothing is playing	La muesca ya muestra la hora cuando no suena nada
 The picture service didn't answer	El servicio de imágenes no respondió
 The shelf is full	El estante está lleno
-The update couldn't be put in place. Nothing has changed.	No se pudo aplicar la actualización. No ha cambiado nada.
-The update is being fetched again	Se está volviendo a descargar la actualización
 The weather service didn't answer	El servicio del tiempo no respondió
 The window couldn't be opened.	No se pudo abrir la ventana.
 Theme	Tema
@@ -487,7 +478,6 @@ Themes	Temas
 Then go to another folder or app and drag them out again	Luego ve a otra carpeta o aplicación y arrástralos fuera
 There is no room for the pictures	No hay espacio para las imágenes
 There is no room to work in	No hay espacio para trabajar
-There is no update	No hay actualizaciones
 There is no wallpaper of your own to go back to	No hay ningún fondo de pantalla tuyo al que volver
 These never pop up	Estas nunca aparecen
 Thin line	Línea fina
@@ -496,8 +486,6 @@ This file can't be made into that format	Este archivo no se puede convertir a es
 This file can't be read: {}	No se puede leer este archivo: {}
 This file couldn't be converted	No se pudo convertir este archivo
 This file isn't whole ({} names)	Este archivo está incompleto ({} nombres)
-This is PixelPerch {}	Esto es PixelPerch {}
-This is the newest	Es la versión más reciente
 This needs Microsoft Office or LibreOffice	Esto requiere Microsoft Office o LibreOffice
 Thunderstorm	Tormenta
 Time's up	Se acabó el tiempo
@@ -529,11 +517,6 @@ Unread badges	Distintivos de no leídos
 Until {}	Hasta {}
 Untitled window	Ventana sin título
 Up to 8 calendars can be followed.	Puedes seguir hasta 8 calendarios.
-Update	Actualizar
-Update ready	Actualización lista
-Updated	Actualizado
-Updates	Actualizaciones
-Updates come from the Microsoft Store	Las actualizaciones llegan desde Microsoft Store
 Use PixelPerch's taskbar	Usar la barra de tareas de PixelPerch
 VPN	VPN
 Version {}	Versión {}
@@ -598,7 +581,6 @@ min	min
 not on this PC yet	aún no está en este PC
 now	ahora
 permission wasn't given	no se concedió el permiso
-there is no app to update	no hay ninguna aplicación que actualizar
 under 1 min	menos de 1 min
 {} PDFs	{} PDF
 {} a day	{} al día
@@ -611,7 +593,6 @@ under 1 min	menos de 1 min
 {} h	{} h
 {} h {} min	{} h {} min
 {} is out of range	{} está fuera de alcance
-{} is ready	{} está listo
 {} is taken by another app. Pick other keys in Settings, Tabs.	{} lo usa otra aplicación. Elige otras teclas en Configuración, Pestañas.
 {} min	{} min
 {} more, scroll here	{} más, desplázate aquí
@@ -623,7 +604,6 @@ under 1 min	menos de 1 min
 {} videos	{} vídeos
 {} — {} windows	{} — {} ventanas
 {}, feels like {}	{}, sensación de {}
-{}: open the island and click Update	{}: abre la isla y haz clic en Actualizar
 {}d	{} d
 {}h	{} h
 {}m	{} min
@@ -691,3 +671,5 @@ Which assistants the AI tab shows	Qué asistentes muestra la pestaña IA
 Pop up when Windows' banners are off	Mostrar aunque los banners de Windows estén desactivados
 Turn off an app's banners in Windows to see it only here	Desactiva los banners de una app en Windows para verla solo aquí
 Support PixelPerch	Apoyar PixelPerch
+About	Acerca de
+Startup and where the island shows	Inicio y ubicación de la isla

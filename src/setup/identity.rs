@@ -201,13 +201,6 @@ pub fn register(dir: &Path, ask: bool) -> Outcome {
     }
 }
 
-/// After an update: the package as the new version has it, if there is one.
-pub fn refresh(dir: &Path) {
-    if !registered().is_empty() {
-        register(dir, false);
-    }
-}
-
 /// Takes it all back. The certificate stays if the administrator says No.
 pub fn unregister() {
     for p in registered() {

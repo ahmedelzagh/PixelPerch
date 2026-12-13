@@ -57,7 +57,6 @@ Caps Lock	Caps Lock
 Cast	Трансляция
 Change	Изменить
 Changing…	Изменение…
-Check for updates	Проверить обновления
 Checking the link…	Проверка ссылки…
 Choose files	Выбрать файлы
 City	Город
@@ -161,7 +160,6 @@ General	Общие
 Get LibreOffice	Скачать LibreOffice
 Getting today's pictures…	Загрузка изображений дня…
 Ghibli	Ghibli
-GitHub couldn't be asked	Не удалось связаться с GitHub
 Glass	Стекло
 Google Calendar, Outlook or Todoist, by their secret link	Google Календарь, Outlook или Todoist по секретной ссылке
 Graphite	Графит
@@ -189,8 +187,6 @@ Images	Изображения
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	В проводнике и на рабочем столе; стрелки — дальше, Пробел или Esc — закрыть
 In {} days	Через {} дн.
 Install	Установить
-Install and restart	Установить и перезапустить
-Install update	Установить обновление
 Installed apps	Установленные приложения
 Installing. Windows asks for your permission for notifications…	Установка. Windows запросит разрешение на уведомления…
 Installing…	Установка…
@@ -226,7 +222,6 @@ Live captions	Динамические субтитры
 Loading controls…	Загрузка элементов управления…
 Location	Расположение
 Lock screen	Экран блокировки
-Look for updates	Искать обновления
 Looking outside…	Смотрим в окно…
 Looking…	Поиск…
 Looking… Windows may ask for your location first	Поиск… Windows может сначала запросить ваше расположение
@@ -321,7 +316,6 @@ Office couldn't be started	Не удалось запустить Office
 Office couldn't convert that file	Office не удалось преобразовать этот файл
 Office took too long	Office слишком долго не отвечал
 On	Вкл.
-On GitHub, every 10 minutes; they are installed when you say so	На GitHub, каждые 10 минут; устанавливаются по вашей команде
 On the island, 10 minutes before each one starts	На острове, за 10 минут до начала каждого
 On the left, under “Settings for my calendars”, pick a calendar.	Слева в разделе «Настройки моих календарей» выберите календарь.
 One moment	Минутку
@@ -441,7 +435,6 @@ Start	Пуск
 Start settings	Параметры меню «Пуск»
 Start with Windows	Запускать вместе с Windows
 Startup apps	Автозагрузка
-Startup, updates and where the island shows	Запуск, обновления и где показывается остров
 Sticky keys	Залипание клавиш
 Sticky keys aren't available	Залипание клавиш недоступно
 Stopped; the rest wasn't converted	Остановлено; остальное не преобразовано
@@ -477,8 +470,6 @@ The link didn't answer: check the internet connection, or copy it again.	Ссы�
 The notch already shows the time when nothing is playing	Вырез и так показывает время, когда ничего не играет
 The picture service didn't answer	Сервис изображений не ответил
 The shelf is full	Полка заполнена
-The update couldn't be put in place. Nothing has changed.	Не удалось установить обновление. Ничего не изменилось.
-The update is being fetched again	Обновление загружается повторно
 The weather service didn't answer	Сервис погоды не ответил
 The window couldn't be opened.	Не удалось открыть окно.
 Theme	Тема
@@ -487,7 +478,6 @@ Themes	Темы
 Then go to another folder or app and drag them out again	Затем перейдите в другую папку или приложение и перетащите их туда
 There is no room for the pictures	Недостаточно места для изображений
 There is no room to work in	Недостаточно места для работы
-There is no update	Обновлений нет
 There is no wallpaper of your own to go back to	Нет ваших собственных обоев, чтобы вернуться к ним
 These never pop up	Эти никогда не всплывают
 Thin line	Тонкая линия
@@ -496,8 +486,6 @@ This file can't be made into that format	Этот файл нельзя прео
 This file can't be read: {}	Не удается прочитать этот файл: {}
 This file couldn't be converted	Не удалось преобразовать этот файл
 This file isn't whole ({} names)	Файл поврежден (имен: {})
-This is PixelPerch {}	Это PixelPerch {}
-This is the newest	Это последняя версия
 This needs Microsoft Office or LibreOffice	Для этого нужен Microsoft Office или LibreOffice
 Thunderstorm	Гроза
 Time's up	Время вышло
@@ -529,11 +517,6 @@ Unread badges	Значки непрочитанного
 Until {}	До {}
 Untitled window	Окно без названия
 Up to 8 calendars can be followed.	Можно подписаться не более чем на 8 календарей.
-Update	Обновить
-Update ready	Обновление готово
-Updated	Обновлено
-Updates	Обновления
-Updates come from the Microsoft Store	Обновления приходят из Microsoft Store
 Use PixelPerch's taskbar	Использовать панель задач PixelPerch
 VPN	VPN
 Version {}	Версия {}
@@ -598,7 +581,6 @@ min	мин
 not on this PC yet	пока нет на этом компьютере
 now	сейчас
 permission wasn't given	разрешение не получено
-there is no app to update	нет приложения для обновления
 under 1 min	менее 1 мин
 {} PDFs	PDF: {}
 {} a day	{} в день
@@ -611,7 +593,6 @@ under 1 min	менее 1 мин
 {} h	{} ч
 {} h {} min	{} ч {} мин
 {} is out of range	{} вне зоны доступа
-{} is ready	Версия {} готова
 {} is taken by another app. Pick other keys in Settings, Tabs.	Сочетание {} занято другим приложением. Выберите другие клавиши в Параметрах, раздел «Вкладки».
 {} min	{} мин
 {} more, scroll here	Еще {}, прокрутите
@@ -623,7 +604,6 @@ under 1 min	менее 1 мин
 {} videos	Видео: {}
 {} — {} windows	{} — окон: {}
 {}, feels like {}	{}, ощущается как {}
-{}: open the island and click Update	{}: откройте остров и нажмите «Обновить»
 {}d	{} дн.
 {}h	{} ч
 {}m	{} мин
@@ -691,3 +671,5 @@ Which assistants the AI tab shows	Какие ассистенты показыв
 Pop up when Windows' banners are off	Показывать, даже если баннеры Windows выключены
 Turn off an app's banners in Windows to see it only here	Выключите баннеры приложения в Windows, чтобы видеть его только здесь
 Support PixelPerch	Поддержать PixelPerch
+About	О программе
+Startup and where the island shows	Запуск и расположение острова

@@ -57,7 +57,6 @@ Caps Lock	Caps Lock
 Cast	キャスト
 Change	変更
 Changing…	変更中…
-Check for updates	更新の確認
 Checking the link…	リンクを確認中…
 Choose files	ファイルを選択
 City	都市
@@ -161,7 +160,6 @@ General	全般
 Get LibreOffice	LibreOffice を入手
 Getting today's pictures…	今日の画像を取得中…
 Ghibli	ジブリ
-GitHub couldn't be asked	GitHub に問い合わせできませんでした
 Glass	ガラス
 Google Calendar, Outlook or Todoist, by their secret link	Google カレンダー、Outlook、Todoist を非公開リンクで追加
 Graphite	グラファイト
@@ -189,8 +187,6 @@ Images	画像
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	エクスプローラーとデスクトップで。矢印キーで次へ、Space または Esc で閉じる
 In {} days	{} 日後
 Install	インストール
-Install and restart	インストールして再起動
-Install update	更新をインストール
 Installed apps	インストールされているアプリ
 Installing. Windows asks for your permission for notifications…	インストール中です。Windows から通知の許可を求められます…
 Installing…	インストール中…
@@ -226,7 +222,6 @@ Live captions	ライブ キャプション
 Loading controls…	コントロールを読み込み中…
 Location	位置情報
 Lock screen	ロック画面
-Look for updates	更新を自動確認
 Looking outside…	天気を取得中…
 Looking…	検索中…
 Looking… Windows may ask for your location first	検索中… 先に Windows から位置情報を求められる場合があります
@@ -321,7 +316,6 @@ Office couldn't be started	Office を起動できませんでした
 Office couldn't convert that file	Office でそのファイルを変換できませんでした
 Office took too long	Office の処理に時間がかかりすぎました
 On	オン
-On GitHub, every 10 minutes; they are installed when you say so	GitHub で 10 分ごとに確認。インストールは指示したときだけ
 On the island, 10 minutes before each one starts	各予定の 10 分前にアイランドに表示
 On the left, under “Settings for my calendars”, pick a calendar.	左側の「マイカレンダーの設定」でカレンダーを選びます。
 One moment	お待ちください
@@ -441,7 +435,6 @@ Start	スタート
 Start settings	スタートの設定
 Start with Windows	Windows と一緒に起動
 Startup apps	スタートアップ アプリ
-Startup, updates and where the island shows	起動、更新、アイランドの表示場所
 Sticky keys	固定キー
 Sticky keys aren't available	固定キーは利用できません
 Stopped; the rest wasn't converted	停止しました。残りは変換されていません
@@ -477,8 +470,6 @@ The link didn't answer: check the internet connection, or copy it again.	リン�
 The notch already shows the time when nothing is playing	何も再生していないときは、ノッチに時刻が表示されます
 The picture service didn't answer	画像サービスから応答がありません
 The shelf is full	シェルフがいっぱいです
-The update couldn't be put in place. Nothing has changed.	更新を適用できませんでした。何も変更されていません。
-The update is being fetched again	更新を再取得しています
 The weather service didn't answer	天気サービスから応答がありません
 The window couldn't be opened.	ウィンドウを開けませんでした。
 Theme	テーマ
@@ -487,7 +478,6 @@ Themes	テーマ
 Then go to another folder or app and drag them out again	その後、別のフォルダーやアプリにドラッグして取り出します
 There is no room for the pictures	画像を保存する空き容量がありません
 There is no room to work in	作業用の空き容量がありません
-There is no update	更新はありません
 There is no wallpaper of your own to go back to	戻せる元の壁紙がありません
 These never pop up	これらの通知はポップアップしません
 Thin line	細い線
@@ -496,8 +486,6 @@ This file can't be made into that format	このファイルはその形式に変
 This file can't be read: {}	このファイルを読み取れません：{}
 This file couldn't be converted	このファイルを変換できませんでした
 This file isn't whole ({} names)	このファイルは不完全です（名前 {} 個）
-This is PixelPerch {}	PixelPerch {} です
-This is the newest	最新バージョンです
 This needs Microsoft Office or LibreOffice	Microsoft Office または LibreOffice が必要です
 Thunderstorm	雷雨
 Time's up	時間です
@@ -529,11 +517,6 @@ Unread badges	未読バッジ
 Until {}	{} まで
 Untitled window	無題のウィンドウ
 Up to 8 calendars can be followed.	フォローできるカレンダーは最大 8 個です。
-Update	更新
-Update ready	更新の準備ができました
-Updated	更新しました
-Updates	更新
-Updates come from the Microsoft Store	更新は Microsoft Store から配信されます
 Use PixelPerch's taskbar	PixelPerch のタスクバーを使う
 VPN	VPN
 Version {}	バージョン {}
@@ -598,7 +581,6 @@ min	分
 not on this PC yet	この PC にはまだありません
 now	今
 permission wasn't given	許可されませんでした
-there is no app to update	更新するアプリがありません
 under 1 min	1 分未満
 {} PDFs	{} 個の PDF
 {} a day	1 日 {}
@@ -611,7 +593,6 @@ under 1 min	1 分未満
 {} h	{} 時間
 {} h {} min	{} 時間 {} 分
 {} is out of range	{} は範囲外です
-{} is ready	{} の準備ができました
 {} is taken by another app. Pick other keys in Settings, Tabs.	{} は別のアプリで使われています。[設定] の [タブ] で別のキーを選んでください。
 {} min	{} 分
 {} more, scroll here	あと {} 件、ここでスクロール
@@ -623,7 +604,6 @@ under 1 min	1 分未満
 {} videos	{} 本の動画
 {} — {} windows	{} — {} 個のウィンドウ
 {}, feels like {}	{}、体感 {}
-{}: open the island and click Update	{}：アイランドを開いて [更新] をクリック
 {}d	{}日
 {}h	{}時間
 {}m	{}分
@@ -691,3 +671,5 @@ Which assistants the AI tab shows	AI タブに表示するアシスタント
 Pop up when Windows' banners are off	Windows のバナーがオフでもポップアップ
 Turn off an app's banners in Windows to see it only here	アプリのバナーを Windows でオフにすると、ここだけに表示されます
 Support PixelPerch	PixelPerch を支援
+About	バージョン情報
+Startup and where the island shows	起動とアイランドの表示場所

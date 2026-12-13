@@ -78,13 +78,16 @@ pub struct Hiding {
     /// Brought out over the window by the pointer.
     called: bool,
     away: u32,
-    /// Start or Search is open: the dock is out with it, as Windows' own
-    /// taskbar is, even over a game.
+    /// Start or Search is open: the dock is out with it unless a fullscreen
+    /// app owns the screen.
     panel: bool,
 }
 
 impl Hiding {
     pub fn place(&self) -> Place {
+        if self.cover == Cover::Fullscreen {
+            return Place::Gone;
+        }
         if self.panel {
             return Place::Out;
         }
@@ -256,6 +259,12 @@ mod tests {
         assert_eq!((h.place(), h.call().place()), (Place::Gone, Place::Gone));
         // Back to a maximised window: tucked, not out.
         assert_eq!(h.set_cover(Cover::Window, false).place(), Place::Tucked);
+    }
+
+    #[test]
+    fn fullscreen_hides_the_dock_even_when_start_or_search_was_open() {
+        let h = Hiding::default().set_panel(true, false).set_cover(Cover::Fullscreen, true);
+        assert_eq!(h.place(), Place::Gone);
     }
 
     #[test]

@@ -56,7 +56,6 @@ Caps Lock	Caps Lock
 Cast	Truyền
 Change	Đổi
 Changing…	Đang đổi…
-Check for updates	Kiểm tra cập nhật
 Checking the link…	Đang kiểm tra liên kết…
 Choose files	Chọn tệp
 City	Thành phố
@@ -162,7 +161,6 @@ General	Chung
 Get LibreOffice	Tải LibreOffice
 Getting today's pictures…	Đang lấy ảnh hôm nay…
 Ghibli	Ghibli
-GitHub couldn't be asked	Không thể hỏi GitHub
 Glass	Kính
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook hoặc Todoist, qua liên kết bí mật của chúng
 Graphite	Than chì
@@ -190,8 +188,6 @@ Images	Ảnh
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Trong Explorer và trên màn hình nền; phím mũi tên để chuyển tiếp, Space hoặc Esc để đóng
 In {} days	Sau {} ngày
 Install	Cài đặt
-Install and restart	Cài đặt và khởi động lại
-Install update	Cài đặt bản cập nhật
 Installed apps	Ứng dụng đã cài đặt
 Installing. Windows asks for your permission for notifications…	Đang cài đặt. Windows sẽ xin phép bạn cho thông báo…
 Installing…	Đang cài đặt…
@@ -228,7 +224,6 @@ Live captions	Phụ đề trực tiếp
 Loading controls…	Đang tải các điều khiển…
 Location	Vị trí
 Lock screen	Màn hình khóa
-Look for updates	Tìm bản cập nhật
 Looking outside…	Đang nhìn ra ngoài trời…
 Looking…	Đang tìm…
 Looking… Windows may ask for your location first	Đang tìm… Windows có thể hỏi vị trí của bạn trước
@@ -323,7 +318,6 @@ Office couldn't be started	Không thể khởi động Office
 Office couldn't convert that file	Office không thể chuyển đổi tệp đó
 Office took too long	Office mất quá nhiều thời gian
 On	Bật
-On GitHub, every 10 minutes; they are installed when you say so	Trên GitHub, mỗi 10 phút; chỉ cài đặt khi bạn đồng ý
 On the island, 10 minutes before each one starts	Trên island, 10 phút trước khi mỗi sự kiện bắt đầu
 On the left, under “Settings for my calendars”, pick a calendar.	Ở bên trái, dưới “Cài đặt cho lịch của tôi” (“Settings for my calendars”), hãy chọn một lịch.
 One moment	Chờ một chút
@@ -443,7 +437,6 @@ Start	Bắt đầu
 Start settings	Cài đặt Bắt đầu
 Start with Windows	Chạy cùng Windows
 Startup apps	Ứng dụng khởi động
-Startup, updates and where the island shows	Khởi động, cập nhật và nơi island hiển thị
 Sticky keys	Phím cố định
 Sticky keys aren't available	Phím cố định không khả dụng
 Stopped; the rest wasn't converted	Đã dừng; phần còn lại chưa được chuyển đổi
@@ -480,8 +473,6 @@ The link didn't answer: check the internet connection, or copy it again.	Liên k
 The notch already shows the time when nothing is playing	Notch đã hiện giờ khi không phát gì
 The picture service didn't answer	Dịch vụ ảnh không phản hồi
 The shelf is full	Ngăn tệp đã đầy
-The update couldn't be put in place. Nothing has changed.	Không thể áp dụng bản cập nhật. Không có gì thay đổi.
-The update is being fetched again	Bản cập nhật đang được tải lại
 The weather service didn't answer	Dịch vụ thời tiết không phản hồi
 The window couldn't be opened.	Không thể mở cửa sổ.
 Theme	Chủ đề
@@ -490,7 +481,6 @@ Themes	Chủ đề
 Then go to another folder or app and drag them out again	Sau đó chuyển sang thư mục hoặc ứng dụng khác và kéo chúng ra lại
 There is no room for the pictures	Không đủ chỗ cho các ảnh
 There is no room to work in	Không đủ chỗ để làm việc
-There is no update	Không có bản cập nhật
 There is no wallpaper of your own to go back to	Không có hình nền riêng của bạn để quay lại
 These never pop up	Những mục này không bao giờ hiện lên
 Thin line	Đường mỏng
@@ -500,8 +490,6 @@ This file can't be made into that format	Không thể chuyển tệp này sang �
 This file can't be read: {}	Không đọc được tệp này: {}
 This file couldn't be converted	Không thể chuyển đổi tệp này
 This file isn't whole ({} names)	Tệp này không đầy đủ ({} tên)
-This is PixelPerch {}	Đây là PixelPerch {}
-This is the newest	Đây là bản mới nhất
 This needs Microsoft Office or LibreOffice	Cần có Microsoft Office hoặc LibreOffice
 Thunderstorm	Dông
 Time's up	Hết giờ
@@ -533,11 +521,6 @@ Unread badges	Huy hiệu chưa đọc
 Until {}	Đến {}
 Untitled window	Cửa sổ không có tiêu đề
 Up to 8 calendars can be followed.	Có thể theo dõi tối đa 8 lịch.
-Update	Cập nhật
-Update ready	Bản cập nhật đã sẵn sàng
-Updated	Đã cập nhật
-Updates	Cập nhật
-Updates come from the Microsoft Store	Bản cập nhật đến từ Microsoft Store
 Use PixelPerch's taskbar	Dùng thanh tác vụ của PixelPerch
 VPN	VPN
 Version {}	Phiên bản {}
@@ -606,7 +589,6 @@ min	phút
 not on this PC yet	chưa có trên máy này
 now	bây giờ
 permission wasn't given	chưa được cấp quyền
-there is no app to update	không có ứng dụng để cập nhật
 under 1 min	dưới 1 phút
 {} PDFs	{} PDF
 {} a day	{} mỗi ngày
@@ -619,7 +601,6 @@ under 1 min	dưới 1 phút
 {} h	{} giờ
 {} h {} min	{} giờ {} phút
 {} is out of range	{} nằm ngoài phạm vi
-{} is ready	{} đã sẵn sàng
 {} is taken by another app. Pick other keys in Settings, Tabs.	{} đang được ứng dụng khác sử dụng. Hãy chọn phím khác trong Cài đặt, Tab.
 {} min	{} phút
 {} more, scroll here	{} mục nữa, cuộn ở đây
@@ -631,7 +612,6 @@ under 1 min	dưới 1 phút
 {} videos	{} video
 {} — {} windows	{} — {} cửa sổ
 {}, feels like {}	{}, cảm giác như {}
-{}: open the island and click Update	{}: mở island và nhấp Cập nhật
 {}d	{}ng
 {}h	{}g
 {}m	{}p
@@ -691,3 +671,5 @@ Turn off an app's banners in Windows to see it only here	Tắt biểu ngữ củ
 Search on the dock	Tìm kiếm trên thanh dock
 Opens Windows' search	Mở tìm kiếm của Windows
 Support PixelPerch	Ủng hộ PixelPerch
+About	Giới thiệu
+Startup and where the island shows	Khởi động và vị trí hiển thị island

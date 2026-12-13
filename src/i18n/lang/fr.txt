@@ -57,7 +57,6 @@ Caps Lock	Verr. Maj
 Cast	Caster
 Change	Modifier
 Changing…	Modification…
-Check for updates	Rechercher des mises à jour
 Checking the link…	Vérification du lien…
 Choose files	Choisir des fichiers
 City	Ville
@@ -161,7 +160,6 @@ General	Général
 Get LibreOffice	Obtenir LibreOffice
 Getting today's pictures…	Récupération des images du jour…
 Ghibli	Ghibli
-GitHub couldn't be asked	Impossible de contacter GitHub
 Glass	Verre
 Google Calendar, Outlook or Todoist, by their secret link	Google Agenda, Outlook ou Todoist, via leur lien secret
 Graphite	Graphite
@@ -189,8 +187,6 @@ Images	Images
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Dans l'Explorateur et sur le Bureau ; les flèches passent au suivant, Espace ou Échap ferme
 In {} days	Dans {} jours
 Install	Installer
-Install and restart	Installer et redémarrer
-Install update	Installer la mise à jour
 Installed apps	Applications installées
 Installing. Windows asks for your permission for notifications…	Installation. Windows vous demande l'autorisation pour les notifications…
 Installing…	Installation…
@@ -226,7 +222,6 @@ Live captions	Sous-titres en direct
 Loading controls…	Chargement des contrôles…
 Location	Localisation
 Lock screen	Écran de verrouillage
-Look for updates	Rechercher les mises à jour
 Looking outside…	Coup d'œil dehors…
 Looking…	Recherche…
 Looking… Windows may ask for your location first	Recherche… Windows peut d'abord demander votre position
@@ -321,7 +316,6 @@ Office couldn't be started	Impossible de démarrer Office
 Office couldn't convert that file	Office n'a pas pu convertir ce fichier
 Office took too long	Office a mis trop de temps
 On	Activé
-On GitHub, every 10 minutes; they are installed when you say so	Sur GitHub, toutes les 10 minutes ; installées quand vous le décidez
 On the island, 10 minutes before each one starts	Sur l'îlot, 10 minutes avant chaque début
 On the left, under “Settings for my calendars”, pick a calendar.	À gauche, sous « Paramètres de mes agendas », choisissez un agenda.
 One moment	Un instant
@@ -441,7 +435,6 @@ Start	Démarrer
 Start settings	Paramètres de Démarrer
 Start with Windows	Lancer avec Windows
 Startup apps	Applications de démarrage
-Startup, updates and where the island shows	Démarrage, mises à jour et emplacement de l'îlot
 Sticky keys	Touches rémanentes
 Sticky keys aren't available	Touches rémanentes indisponibles
 Stopped; the rest wasn't converted	Arrêté ; le reste n'a pas été converti
@@ -477,8 +470,6 @@ The link didn't answer: check the internet connection, or copy it again.	Le lien
 The notch already shows the time when nothing is playing	L'encoche affiche déjà l'heure quand rien n'est en lecture
 The picture service didn't answer	Le service d'images ne répond pas
 The shelf is full	L'étagère est pleine
-The update couldn't be put in place. Nothing has changed.	Impossible d'installer la mise à jour. Rien n'a changé.
-The update is being fetched again	La mise à jour est à nouveau téléchargée
 The weather service didn't answer	Le service météo ne répond pas
 The window couldn't be opened.	Impossible d'ouvrir la fenêtre.
 Theme	Thème
@@ -487,7 +478,6 @@ Themes	Thèmes
 Then go to another folder or app and drag them out again	Puis allez dans un autre dossier ou une autre application et faites-les glisser à nouveau
 There is no room for the pictures	Pas assez de place pour les images
 There is no room to work in	Pas assez d'espace de travail
-There is no update	Aucune mise à jour
 There is no wallpaper of your own to go back to	Aucun fond d'écran personnel à restaurer
 These never pop up	Celles-ci ne s'affichent jamais
 Thin line	Ligne fine
@@ -496,8 +486,6 @@ This file can't be made into that format	Ce fichier ne peut pas être converti d
 This file can't be read: {}	Ce fichier est illisible : {}
 This file couldn't be converted	Impossible de convertir ce fichier
 This file isn't whole ({} names)	Ce fichier est incomplet ({} noms)
-This is PixelPerch {}	Voici PixelPerch {}
-This is the newest	C'est la version la plus récente
 This needs Microsoft Office or LibreOffice	Microsoft Office ou LibreOffice est nécessaire
 Thunderstorm	Orage
 Time's up	Temps écoulé
@@ -529,11 +517,6 @@ Unread badges	Badges non lus
 Until {}	Jusqu'à {}
 Untitled window	Fenêtre sans titre
 Up to 8 calendars can be followed.	Vous pouvez suivre jusqu'à 8 calendriers.
-Update	Mettre à jour
-Update ready	Mise à jour prête
-Updated	Mis à jour
-Updates	Mises à jour
-Updates come from the Microsoft Store	Les mises à jour viennent du Microsoft Store
 Use PixelPerch's taskbar	Utiliser la barre des tâches de PixelPerch
 VPN	VPN
 Version {}	Version {}
@@ -598,7 +581,6 @@ min	min
 not on this PC yet	pas encore sur ce PC
 now	à l'instant
 permission wasn't given	autorisation refusée
-there is no app to update	aucune application à mettre à jour
 under 1 min	moins d'1 min
 {} PDFs	{} PDF
 {} a day	{} par jour
@@ -611,7 +593,6 @@ under 1 min	moins d'1 min
 {} h	{} h
 {} h {} min	{} h {} min
 {} is out of range	{} est hors de portée
-{} is ready	{} est prêt
 {} is taken by another app. Pick other keys in Settings, Tabs.	{} est utilisé par une autre application. Choisissez d'autres touches dans Paramètres, Onglets.
 {} min	{} min
 {} more, scroll here	{} de plus, faites défiler ici
@@ -623,7 +604,6 @@ under 1 min	moins d'1 min
 {} videos	{} vidéos
 {} — {} windows	{} — {} fenêtres
 {}, feels like {}	{}, ressenti {}
-{}: open the island and click Update	{} : ouvrez l'îlot et cliquez sur Mettre à jour
 {}d	{} j
 {}h	{} h
 {}m	{} min
@@ -691,3 +671,5 @@ Which assistants the AI tab shows	Les assistants que montre l'onglet IA
 Pop up when Windows' banners are off	Afficher même si les bannières de Windows sont désactivées
 Turn off an app's banners in Windows to see it only here	Désactivez les bannières d'une app dans Windows pour la voir seulement ici
 Support PixelPerch	Soutenir PixelPerch
+About	À propos
+Startup and where the island shows	Démarrage et emplacement de l’îlot

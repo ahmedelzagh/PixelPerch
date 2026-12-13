@@ -57,7 +57,6 @@ Caps Lock	大写锁定
 Cast	投放
 Change	更改
 Changing…	正在更改…
-Check for updates	检查更新
 Checking the link…	正在检查链接…
 Choose files	选择文件
 City	城市
@@ -161,7 +160,6 @@ General	常规
 Get LibreOffice	获取 LibreOffice
 Getting today's pictures…	正在获取今日图片…
 Ghibli	吉卜力
-GitHub couldn't be asked	无法连接 GitHub
 Glass	玻璃
 Google Calendar, Outlook or Todoist, by their secret link	通过私密链接添加 Google 日历、Outlook 或 Todoist
 Graphite	石墨
@@ -189,8 +187,6 @@ Images	图片
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	在文件资源管理器和桌面中；方向键切换，空格键或 Esc 关闭
 In {} days	{} 天后
 Install	安装
-Install and restart	安装并重启
-Install update	安装更新
 Installed apps	已安装的应用
 Installing. Windows asks for your permission for notifications…	正在安装。Windows 会请求通知权限…
 Installing…	正在安装…
@@ -226,7 +222,6 @@ Live captions	实时辅助字幕
 Loading controls…	正在加载控件…
 Location	位置
 Lock screen	锁屏界面
-Look for updates	自动检查更新
 Looking outside…	正在获取天气…
 Looking…	正在查找…
 Looking… Windows may ask for your location first	正在查找… Windows 可能会先请求你的位置
@@ -321,7 +316,6 @@ Office couldn't be started	无法启动 Office
 Office couldn't convert that file	Office 无法转换该文件
 Office took too long	Office 耗时过长
 On	开
-On GitHub, every 10 minutes; they are installed when you say so	每 10 分钟在 GitHub 上检查一次；经你同意后才安装
 On the island, 10 minutes before each one starts	在每个日程开始前 10 分钟显示在灵动岛上
 On the left, under “Settings for my calendars”, pick a calendar.	在左侧“我的日历的设置”下，选择一个日历。
 One moment	请稍候
@@ -441,7 +435,6 @@ Start	开始
 Start settings	“开始”设置
 Start with Windows	随 Windows 启动
 Startup apps	启动应用
-Startup, updates and where the island shows	启动、更新和灵动岛显示位置
 Sticky keys	粘滞键
 Sticky keys aren't available	粘滞键不可用
 Stopped; the rest wasn't converted	已停止；其余文件未转换
@@ -477,8 +470,6 @@ The link didn't answer: check the internet connection, or copy it again.	链接�
 The notch already shows the time when nothing is playing	未播放时，刘海已会显示时间
 The picture service didn't answer	图片服务无响应
 The shelf is full	文件架已满
-The update couldn't be put in place. Nothing has changed.	无法应用更新。未做任何更改。
-The update is being fetched again	正在重新下载更新
 The weather service didn't answer	天气服务无响应
 The window couldn't be opened.	无法打开窗口。
 Theme	主题
@@ -487,7 +478,6 @@ Themes	主题
 Then go to another folder or app and drag them out again	然后切换到其他文件夹或应用，再将其拖出
 There is no room for the pictures	没有空间存放图片
 There is no room to work in	没有可用的工作空间
-There is no update	没有可用更新
 There is no wallpaper of your own to go back to	没有可恢复的你自己的壁纸
 These never pop up	这些应用的通知永不弹出
 Thin line	细线
@@ -496,8 +486,6 @@ This file can't be made into that format	此文件无法转换为该格式
 This file can't be read: {}	无法读取此文件：{}
 This file couldn't be converted	无法转换此文件
 This file isn't whole ({} names)	此文件不完整（{} 个名称）
-This is PixelPerch {}	这是 PixelPerch {}
-This is the newest	已是最新版本
 This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
 Thunderstorm	雷暴
 Time's up	时间到
@@ -529,11 +517,6 @@ Unread badges	未读徽章
 Until {}	直到 {}
 Untitled window	无标题窗口
 Up to 8 calendars can be followed.	最多可关注 8 个日历。
-Update	更新
-Update ready	更新已就绪
-Updated	已更新
-Updates	更新
-Updates come from the Microsoft Store	更新来自 Microsoft Store
 Use PixelPerch's taskbar	使用 PixelPerch 的任务栏
 VPN	VPN
 Version {}	版本 {}
@@ -598,7 +581,6 @@ min	分钟
 not on this PC yet	尚未下载到此电脑
 now	刚刚
 permission wasn't given	未获得许可
-there is no app to update	没有要更新的应用
 under 1 min	不到 1 分钟
 {} PDFs	{} 个 PDF
 {} a day	每天 {}
@@ -611,7 +593,6 @@ under 1 min	不到 1 分钟
 {} h	{} 小时
 {} h {} min	{} 小时 {} 分钟
 {} is out of range	{} 不在范围内
-{} is ready	{} 已就绪
 {} is taken by another app. Pick other keys in Settings, Tabs.	{} 已被其他应用占用。请在“设置 › 标签页”中选择其他快捷键。
 {} min	{} 分钟
 {} more, scroll here	还有 {} 项，在此滚动
@@ -623,7 +604,6 @@ under 1 min	不到 1 分钟
 {} videos	{} 个视频
 {} — {} windows	{} — {} 个窗口
 {}, feels like {}	{}，体感 {}
-{}: open the island and click Update	{}：打开灵动岛并单击“更新”
 {}d	{}天
 {}h	{}小时
 {}m	{}分钟
@@ -691,3 +671,5 @@ Which assistants the AI tab shows	AI 标签页显示哪些助手
 Pop up when Windows' banners are off	即使 Windows 横幅已关闭也弹出
 Turn off an app's banners in Windows to see it only here	在 Windows 中关闭某个应用的横幅，即可只在这里看到它
 Support PixelPerch	支持 PixelPerch
+About	关于
+Startup and where the island shows	启动和灵动岛显示位置

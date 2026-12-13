@@ -42,7 +42,6 @@ use crate::i18n::{tr, trf};
 use crate::layout::RectF;
 use crate::log;
 use crate::render::device::RenderDevice;
-use crate::update::Status;
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 use crate::ui::touch;
 
@@ -101,8 +100,6 @@ enum Hit {
     OpenConfig,
     Project,
     Support,
-    CheckUpdate,
-    InstallUpdate,
     Cal(CalHit),
     Apps(AppsHit),
 }
@@ -535,10 +532,8 @@ impl Win {
             }
             Hit::OpenData => shell_open(&config::data_dir().to_string_lossy()),
             Hit::OpenConfig => shell_open(&config::config_path().to_string_lossy()),
-            Hit::Project => shell_open(crate::update::PAGE),
-            Hit::Support => shell_open(crate::update::SPONSOR),
-            Hit::CheckUpdate => crate::update::check_now(),
-            Hit::InstallUpdate => crate::update::ask_install(),
+            Hit::Project => shell_open(crate::setup::PROJECT_PAGE),
+            Hit::Support => shell_open(crate::setup::SPONSOR_PAGE),
             Hit::Slider(i, track) => {
                 unsafe {
                     SetCapture(self.hwnd);
@@ -839,7 +834,7 @@ impl View {
                 self.draw_chips(p, r, &self.cfg.clipboard.skip_apps, hint, Hit::Unskip, hits);
             }
             Control::DataFolder => draw_data(p, &self.ptr, r, hits),
-            Control::Updates => draw_updates(p, &self.ptr, r, &crate::update::status(), hits),
+            Control::About => draw_about(p, &self.ptr, r, hits),
             Control::Language => self.draw_languages(p, r, hits),
             Control::Calendars => {
                 let mut cal = Vec::new();
@@ -1033,7 +1028,7 @@ fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
         Control::Player => apps::player_height(cfg, w),
         Control::Muted | Control::Skipped => 100.0,
         Control::DataFolder => 150.0,
-        Control::Updates => 112.0,
+        Control::About => 112.0,
         Control::Calendars => calendars::height(feeds::feeds().len()),
         Control::Language => language_height(w),
         _ if r.desc.is_empty() => ROW_H,
@@ -1078,29 +1073,18 @@ fn draw_buttons<const N: usize>(p: &mut Painter, ptr: &Pointer, mut x: f32, y: f
     }
 }
 
-/// Where things stand (if there is anything to say), and what the button is for.
-fn update_words(s: &Status) -> (Option<String>, &'static str, Hit) {
-    let check = |words: &str| ((!words.is_empty()).then(|| words.to_string()), tr("Check for updates"), Hit::CheckUpdate);
-    match s {
-        Status::Unknown if crate::store::STORE => check(tr("Updates come from the Microsoft Store")),
-        Status::Unknown => check(""),
-        Status::Looking => check(tr("Looking…")),
-        Status::Latest => check(tr("This is the newest")),
-        Status::Trouble => check(tr("GitHub couldn't be asked")),
-        Status::Ready(o) => (Some(trf("{} is ready", &[&o.version])), tr("Install and restart"), Hit::InstallUpdate),
-    }
-}
-
-fn draw_updates(p: &mut Painter, ptr: &Pointer, r: RectF, status: &Status, hits: &mut Vec<(RectF, Hit)>) {
-    let (words, label, hit) = update_words(status);
+fn draw_about(p: &mut Painter, ptr: &Pointer, r: RectF, hits: &mut Vec<(RectF, Hit)>) {
     let st = TextStyle { size: 12.0, color: faint(0xD8), ..TextStyle::default() };
     let version = trf("Version {}", &[&env!("CARGO_PKG_VERSION")]);
-    let line = match words {
-        Some(w) => format!("{version} · {w}"),
-        None => version,
-    };
-    p.text(&line, RectF { x: r.x + INSET, y: r.y + 40.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
-    draw_buttons(p, ptr, r.x + INSET, r.y + 68.0, [(label, hit), (tr("Project page"), Hit::Project), (tr("Support PixelPerch"), Hit::Support)], hits);
+    p.text(&version, RectF { x: r.x + INSET, y: r.y + 40.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
+    draw_buttons(
+        p,
+        ptr,
+        r.x + INSET,
+        r.y + 68.0,
+        [(tr("Project page"), Hit::Project), (tr("Support PixelPerch"), Hit::Support)],
+        hits,
+    );
 }
 
 /// What a theme card says: the built-in ones in the current language,
