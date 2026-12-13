@@ -67,5 +67,5 @@ try {
     Step 'Push' { git push origin HEAD "v$Version" }
     $text = Join-Path $dist 'notes.md'
     [IO.File]::WriteAllText($text, $(if ($Notes) { $Notes } else { "PixelPerch $Version" }))
-    Step 'Release' { & $Gh release create "v$Version" $setup $zip --title "PixelPerch $Version" --notes-file $text --latest }
+    Step 'Release' { & $Gh release create "v$Version" $setup $zip --repo ahmedelzagh/PixelPerch --title "PixelPerch $Version" --notes-file $text --latest }
 } finally { Pop-Location }
