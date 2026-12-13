@@ -536,7 +536,7 @@ impl Host {
             // The watchdog first: from the moment Windows' bar is hidden,
             // something outside this process can put it back.
             h.watchdog = watchdog::spawn().map_err(|e| log::debug(&format!("taskbar: {e}"))).ok();
-            h.marker = explorer::hide().map_err(|e| log::debug(&format!("taskbar: {e}"))).ok();
+            h.marker = explorer::hide(h.cfg.monitors).map_err(|e| log::debug(&format!("taskbar: {e}"))).ok();
             // Only with a marker: without one nothing could bring it back.
             h.keeper = h.marker.and_then(|_| explorer::Keeper::start());
         }
@@ -667,7 +667,7 @@ impl Host {
             }
             // The marker on disk still says what to put back.
             if self.mode == Mode::Real {
-                let hidden = explorer::hide().map_err(|e| log::debug(&format!("taskbar: {e}"))).ok();
+                let hidden = explorer::hide(self.cfg.monitors).map_err(|e| log::debug(&format!("taskbar: {e}"))).ok();
                 self.keeper = hidden.and_then(|_| explorer::Keeper::start());
             }
             if let Some(t) = &self.tray {
@@ -710,7 +710,7 @@ impl Host {
             }
         }
         if self.mode == Mode::Real {
-            explorer::rehide();
+            explorer::rehide(self.cfg.monitors);
         }
         if let Some(t) = &self.tray {
             t.ensure_first();
@@ -844,7 +844,7 @@ impl Host {
     fn on_foreground(&mut self) {
         // Explorer can show its bar again (e.g. around the Start menu).
         if self.mode == Mode::Real {
-            explorer::rehide();
+            explorer::rehide(self.cfg.monitors);
         }
         if let Some(t) = &self.tray {
             t.ensure_first();

@@ -1,12 +1,12 @@
 //! Hiding and restoring Windows' own taskbar.
 //!
-//! While ours runs, Windows' bar is switched to auto-hide (so the screen
-//! space it reserves is freed) and its windows are hidden. Its original
-//! auto-hide setting is written to a marker file *before* anything changes,
-//! so every restore path (quit, the watchdog, the next start) can put it
-//! back exactly.
+//! While ours runs on every screen, Windows' bar is switched to auto-hide and
+//! its windows are hidden. With a primary-only dock, only the main taskbar is
+//! hidden: auto-hide is system-wide. The restore marker is written *before*
+//! anything changes, so quit, the watchdog and the next start can put it back.
 
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use windows::Win32::Foundation::{HWND, LPARAM, RECT};
 use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
@@ -19,26 +19,40 @@ use windows::core::{PCWSTR, w};
 
 use super::geometry::{Side, side_from_abe};
 use super::{winwatch, workarea};
+use crate::config::BarMonitors;
 use crate::layout::RectI;
 use crate::log;
+
+static HIDE_SECONDARY_TRAYS: AtomicBool = AtomicBool::new(true);
 
 /// What to put back when Windows' bar is restored.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Marker {
     pub autohide_was: bool,
+    pub monitors: BarMonitors,
 }
 
 impl Marker {
     pub fn to_text(&self) -> String {
-        format!("autohide_was={}\n", u8::from(self.autohide_was))
+        let monitors = match self.monitors {
+            BarMonitors::All => "all",
+            BarMonitors::Primary => "primary",
+        };
+        format!("autohide_was={}\nmonitors={monitors}\n", u8::from(self.autohide_was))
     }
 
     pub fn parse(s: &str) -> Option<Marker> {
-        match s.trim().strip_prefix("autohide_was=")? {
-            "1" => Some(Marker { autohide_was: true }),
-            "0" => Some(Marker { autohide_was: false }),
-            _ => None,
-        }
+        let autohide_was = match s.lines().find_map(|l| l.strip_prefix("autohide_was="))? {
+            "1" => true,
+            "0" => false,
+            _ => return None,
+        };
+        let monitors = match s.lines().find_map(|l| l.strip_prefix("monitors=")) {
+            Some("primary") => BarMonitors::Primary,
+            Some("all") | None => BarMonitors::All,
+            Some(_) => return None,
+        };
+        Some(Marker { autohide_was, monitors })
     }
 }
 
@@ -46,7 +60,12 @@ impl Marker {
 /// can't read still means Windows' bar may be hidden, so restore it with
 /// auto-hide off (Windows' default).
 pub fn marker_from_file(text: Option<&str>) -> Option<Marker> {
-    text.map(|t| Marker::parse(t).unwrap_or(Marker { autohide_was: false }))
+    text.map(|t| {
+        Marker::parse(t).unwrap_or(Marker {
+            autohide_was: false,
+            monitors: BarMonitors::All,
+        })
+    })
 }
 
 pub fn marker_path() -> PathBuf {
@@ -153,24 +172,27 @@ pub fn windows_side() -> Option<Side> {
 /// Hides Windows' taskbar, saving what to restore first. An existing
 /// marker (a restore that didn't finish) is kept, so the original setting
 /// is never overwritten by our own auto-hide.
-pub fn hide() -> Result<Marker, String> {
+pub fn hide(monitors: BarMonitors) -> Result<Marker, String> {
     let main = explorer_main_tray().ok_or("Windows' taskbar was not found")?;
     let m = match read_marker() {
         Some(m) => m,
         None => {
-            let m = Marker { autohide_was: autohide_on(main) };
+            let m = Marker { autohide_was: autohide_on(main), monitors };
             write_marker(&m).map_err(|e| format!("can't save the taskbar marker: {e}"))?;
             m
         }
     };
-    set_autohide(main, true);
-    rehide();
+    HIDE_SECONDARY_TRAYS.store(monitors == BarMonitors::All, Ordering::Relaxed);
+    if monitors == BarMonitors::All {
+        set_autohide(main, true);
+    }
+    rehide(monitors);
     Ok(m)
 }
 
 /// Hides Windows' taskbar windows again (Explorer may re-show them).
-pub fn rehide() {
-    for h in explorer_trays() {
+pub fn rehide(monitors: BarMonitors) {
+    for h in trays_in_scope(monitors) {
         unsafe {
             let _ = ShowWindow(h, SW_HIDE);
         }
@@ -180,6 +202,20 @@ pub fn rehide() {
 /// Whether a window of that class is a taskbar of Windows'.
 fn is_tray_class(class: &str) -> bool {
     matches!(class, "Shell_TrayWnd" | "Shell_SecondaryTrayWnd")
+}
+
+fn taskbar_in_scope(class: &str, monitors: BarMonitors) -> bool {
+    match monitors {
+        BarMonitors::All => is_tray_class(class),
+        BarMonitors::Primary => class == "Shell_TrayWnd",
+    }
+}
+
+fn trays_in_scope(monitors: BarMonitors) -> Vec<HWND> {
+    explorer_trays()
+        .into_iter()
+        .filter(|h| taskbar_in_scope(&winwatch::class_of(*h), monitors))
+        .collect()
 }
 
 /// Hides Windows' taskbar the moment Explorer shows it, for as long as this
@@ -213,7 +249,10 @@ impl Drop for Keeper {
 }
 
 unsafe extern "system" fn on_show(_hook: HWINEVENTHOOK, _event: u32, hwnd: HWND, object: i32, child: i32, _thread: u32, _time: u32) {
-    if object == OBJID_WINDOW.0 && child == 0 && is_tray_class(&winwatch::class_of(hwnd)) {
+    let class = winwatch::class_of(hwnd);
+    let monitors = if HIDE_SECONDARY_TRAYS.load(Ordering::Relaxed) { BarMonitors::All } else { BarMonitors::Primary };
+    let should_hide = taskbar_in_scope(&class, monitors);
+    if object == OBJID_WINDOW.0 && child == 0 && should_hide {
         // Not `ShowWindowAsync`: a hide still on its way could overtake
         // `restore`.
         unsafe {
@@ -225,16 +264,23 @@ unsafe extern "system" fn on_show(_hook: HWINEVENTHOOK, _event: u32, hwnd: HWND,
 /// Shows Windows' taskbar again with its original auto-hide setting and
 /// removes the marker. `docks`: the strips our docks held.
 pub fn restore(m: &Marker, docks: &[RectI]) {
-    for h in explorer_trays() {
+    for h in trays_in_scope(m.monitors) {
         unsafe {
             let _ = ShowWindow(h, SW_SHOWNA);
         }
     }
-    match explorer_main_tray() {
-        Some(main) => set_autohide(main, m.autohide_was),
-        None => log::debug("restore: Windows' taskbar was not found"),
+    if m.monitors == BarMonitors::All {
+        match explorer_main_tray() {
+            Some(main) => set_autohide(main, m.autohide_was),
+            None => log::debug("restore: Windows' taskbar was not found"),
+        }
     }
-    workarea::give_back(docks, &if m.autohide_was { Vec::new() } else { tray_rects(true) });
+    let here = if m.monitors == BarMonitors::All && m.autohide_was {
+        Vec::new()
+    } else {
+        tray_rects(true)
+    };
+    workarea::give_back(docks, &here);
     clear_marker();
 }
 
@@ -254,8 +300,22 @@ mod tests {
     #[test]
     fn marker_round_trips() {
         for v in [true, false] {
-            assert_eq!(Marker::parse(&Marker { autohide_was: v }.to_text()), Some(Marker { autohide_was: v }));
+            for monitors in [BarMonitors::All, BarMonitors::Primary] {
+                let marker = Marker { autohide_was: v, monitors };
+                assert_eq!(Marker::parse(&marker.to_text()), Some(marker));
+            }
         }
+    }
+
+    #[test]
+    fn old_markers_restore_every_taskbar() {
+        assert_eq!(
+            Marker::parse("autohide_was=1\n"),
+            Some(Marker {
+                autohide_was: true,
+                monitors: BarMonitors::All
+            })
+        );
     }
 
     #[test]
@@ -268,9 +328,30 @@ mod tests {
     }
 
     #[test]
+    fn primary_mode_leaves_secondary_windows_taskbars_alone() {
+        assert!(taskbar_in_scope("Shell_TrayWnd", BarMonitors::Primary));
+        assert!(!taskbar_in_scope("Shell_SecondaryTrayWnd", BarMonitors::Primary));
+        assert!(taskbar_in_scope("Shell_TrayWnd", BarMonitors::All));
+        assert!(taskbar_in_scope("Shell_SecondaryTrayWnd", BarMonitors::All));
+        assert!(!taskbar_in_scope("CabinetWClass", BarMonitors::All));
+    }
+
+    #[test]
     fn unreadable_marker_still_restores_with_autohide_off() {
         assert_eq!(marker_from_file(None), None);
-        assert_eq!(marker_from_file(Some("garbage")), Some(Marker { autohide_was: false }));
-        assert_eq!(marker_from_file(Some("autohide_was=1\n")), Some(Marker { autohide_was: true }));
+        assert_eq!(
+            marker_from_file(Some("garbage")),
+            Some(Marker {
+                autohide_was: false,
+                monitors: BarMonitors::All
+            })
+        );
+        assert_eq!(
+            marker_from_file(Some("autohide_was=1\n")),
+            Some(Marker {
+                autohide_was: true,
+                monitors: BarMonitors::All
+            })
+        );
     }
 }
