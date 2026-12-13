@@ -829,7 +829,7 @@ mod tests {
         c.store.items = vec![
             item(1, ClipKind::Text, "Bread, olive oil, tomatoes and two lemons for Friday", 1, false),
             ClipItem { text: None, image_file: Some("x".into()), ..item(2, ClipKind::Image, "", 6, false) },
-            item(3, ClipKind::Link, "https://github.com/Rover1218/PixelPerch", 14, true),
+            item(3, ClipKind::Link, "https://github.com/ahmedelzagh/PixelPerch", 14, true),
             ClipItem { text: None, files: vec!["D:\\Trip\\Plan.pdf".into()], ..item(4, ClipKind::Files, "", 50, false) },
             item(5, ClipKind::Text, "The train leaves at 9:42 from platform 3", 200, false),
         ];

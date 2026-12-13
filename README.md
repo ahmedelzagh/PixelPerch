@@ -6,17 +6,25 @@
 
 **A Dynamic Island and a glass dock for Windows 11. One small file, written in Rust.**
 
-[![Latest release](https://img.shields.io/github/v/release/Rover1218/PixelPerch)](https://github.com/Rover1218/PixelPerch/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/ahmedelzagh/PixelPerch)](https://github.com/ahmedelzagh/PixelPerch/releases/latest)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4)
 
 <a href="https://apps.microsoft.com/detail/9P2959VB9726"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="220" alt="Get it from Microsoft"></a>
 
-### [⬇ Download PixelPerch-Setup.exe](https://github.com/Rover1218/PixelPerch/releases/latest/download/PixelPerch-Setup.exe)
+### [⬇ Download PixelPerch-Setup.exe](https://github.com/ahmedelzagh/PixelPerch/releases/latest/download/PixelPerch-Setup.exe)
 
 ![The island opens with music, a reminder is typed, a file is dropped on the shelf, and the pointer goes along the dock](docs/pictures/film.webp)
 
 </div>
+
+This repository is Ahmed El-Zagh's fork of
+[PixelPerch](https://github.com/Rover1218/PixelPerch). It keeps the original
+MIT licence and taskbar watchdog while adding Windows 11 fixes for the primary
+monitor, per-monitor DPI, private clipboard searches, fullscreen behavior,
+clipboard-image encryption, Windows CI, and manual GitHub setup updates instead
+of an in-app updater or signing-key rotation system. The fork sends no telemetry
+and makes no outbound requests except the services listed below.
 
 PixelPerch sits at the top of your screen as a small pill with the time. Point
 at it and it opens: music, search, clipboard history, notes, reminders, quick
@@ -52,7 +60,7 @@ it up to date.
 ### With the setup file
 
 1. Download
-   [PixelPerch-Setup.exe](https://github.com/Rover1218/PixelPerch/releases/latest/download/PixelPerch-Setup.exe)
+   [PixelPerch-Setup.exe](https://github.com/ahmedelzagh/PixelPerch/releases/latest/download/PixelPerch-Setup.exe)
    and open it.
 2. Windows may say "Windows protected your PC", because the file isn't signed
    with a paid certificate. Click **More info**, then **Run anyway**.
@@ -212,7 +220,7 @@ go on to the next file; Space or Esc closes it.
 **From the Microsoft Store:** the Store updates it.
 
 **With the setup file:** updates are manual. Download the latest
-`PixelPerch-Setup.exe` from the [GitHub releases page](https://github.com/Rover1218/PixelPerch/releases)
+`PixelPerch-Setup.exe` from the [fork's GitHub releases page](https://github.com/ahmedelzagh/PixelPerch/releases)
 and run it. It replaces the app in its installed folder; settings and history
 stay in place. PixelPerch does not check GitHub or download updates by itself.
 
@@ -281,7 +289,7 @@ off "Show notification banners" in Windows Settings, System, Notifications.
 media controls. Browsers, Spotify and most players do.
 
 **Something is wrong.**
-[Open an issue](https://github.com/Rover1218/PixelPerch/issues) and say what
+[Open an issue](https://github.com/ahmedelzagh/PixelPerch/issues) and say what
 you did, what happened, and your Windows version.
 
 ## Build it yourself
@@ -289,7 +297,7 @@ you did, what happened, and your Windows version.
 You need [Rust](https://rustup.rs) with the Visual Studio C++ build tools.
 
 ```powershell
-git clone https://github.com/Rover1218/PixelPerch
+git clone https://github.com/ahmedelzagh/PixelPerch
 cd PixelPerch
 cargo test
 cargo build --release

@@ -13,8 +13,8 @@ use windows::Win32::System::LibraryLoader::{LOAD_LIBRARY_SEARCH_SYSTEM32, SetDef
 
 use crate::log;
 
-pub const PROJECT_PAGE: &str = "https://github.com/Rover1218/PixelPerch";
-pub const SPONSOR_PAGE: &str = "https://github.com/sponsors/Rover1218";
+pub const PROJECT_PAGE: &str = "https://github.com/ahmedelzagh/PixelPerch";
+pub const SPONSOR_PAGE: &str = "https://github.com/ahmedelzagh/PixelPerch/issues";
 /// The same for a first install.
 pub const INSTALL_TO: &str = "--install-to";
 /// From Windows' list of apps.

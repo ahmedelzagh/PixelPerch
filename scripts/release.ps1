@@ -18,6 +18,7 @@ if (Test-Path 'E:\Rust\cargo\bin') {
     $env:RUSTUP_HOME = 'E:\Rust\rustup'; $env:CARGO_HOME = 'E:\Rust\cargo'
     $env:Path = "E:\Rust\cargo\bin;$env:Path"
     $env:TEMP = Join-Path $root '.tmp'; $env:TMP = $env:TEMP
+    $env:CARGO_TARGET_DIR = 'E:\Rust\PixelPerch-target'
 }
 function Step([string]$what, [scriptblock]$do) {
     Write-Host "== $what"
@@ -35,19 +36,25 @@ try {
     $toml = [IO.File]::ReadAllText("$root\Cargo.toml")
     $new = ([regex]'(?m)^version = "[^"]*"').Replace($toml, "version = `"$Version`"", 1)
     if ($new -ne $toml) { [IO.File]::WriteAllText("$root\Cargo.toml", $new) }
-    Step 'Tests' { cargo test --quiet }
-    Step 'Build' { cargo build --release }
+    Step 'Tests' { cargo test --locked --quiet }
+    Step 'Store tests' { cargo test --locked --quiet --features store }
+    Step 'Build' { cargo build --locked --release }
 
     $dist = Join-Path $root 'dist'
     New-Item -ItemType Directory -Force $dist | Out-Null
     $setup = Join-Path $dist 'PixelPerch-Setup.exe'
-    Copy-Item 'target\release\pixelperch.exe' $setup -Force
+    $release = if ($env:CARGO_TARGET_DIR) {
+        Join-Path $env:CARGO_TARGET_DIR 'release\pixelperch.exe'
+    } else {
+        Join-Path $root 'target\release\pixelperch.exe'
+    }
+    Copy-Item $release $setup -Force
     # The portable copy: the app in a folder of its own with data beside it.
     $zip = Join-Path $dist 'PixelPerch-portable-x64.zip'
     $box = Join-Path $dist 'portable'
     Remove-Item -Recurse -Force $box -ErrorAction SilentlyContinue
     New-Item -ItemType Directory -Force "$box\PixelPerch" | Out-Null
-    Copy-Item 'target\release\pixelperch.exe' "$box\PixelPerch\pixelperch.exe"
+    Copy-Item $release "$box\PixelPerch\pixelperch.exe"
     Compress-Archive -Path "$box\PixelPerch" -DestinationPath $zip -Force
     Remove-Item -Recurse -Force $box
     Write-Host "Ready: $setup, $zip"
