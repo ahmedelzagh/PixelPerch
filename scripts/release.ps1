@@ -36,9 +36,9 @@ try {
     $toml = [IO.File]::ReadAllText("$root\Cargo.toml")
     $new = ([regex]'(?m)^version = "[^"]*"').Replace($toml, "version = `"$Version`"", 1)
     if ($new -ne $toml) { [IO.File]::WriteAllText("$root\Cargo.toml", $new) }
-    Step 'Tests' { cargo test --locked --quiet }
-    Step 'Store tests' { cargo test --locked --quiet --features store }
-    Step 'Build' { cargo build --locked --release }
+    Step 'Tests' { cargo test --quiet }
+    Step 'Store tests' { cargo test --quiet --features store }
+    Step 'Build' { cargo build --release }
 
     $dist = Join-Path $root 'dist'
     New-Item -ItemType Directory -Force $dist | Out-Null
