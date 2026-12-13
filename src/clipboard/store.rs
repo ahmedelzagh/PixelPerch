@@ -132,8 +132,9 @@ impl ClipStore {
             .filter(|i| tab.is_none_or(|t| i.kind == t))
             .filter(|i| {
                 q.is_empty()
-                    || !i.private && i.text.as_ref().is_some_and(|t| t.to_lowercase().contains(&q))
-                    || i.files.iter().any(|f| f.to_lowercase().contains(&q))
+                    || !i.private
+                        && (i.text.as_ref().is_some_and(|t| t.to_lowercase().contains(&q))
+                            || i.files.iter().any(|f| f.to_lowercase().contains(&q)))
             })
             .collect()
     }
@@ -241,6 +242,17 @@ mod tests {
         let mut s = ClipStore::new(10);
         s.add(secret(1, "hunter2"));
         assert!(s.search("hunter", None).is_empty());
+        assert_eq!(s.search("", None).len(), 1, "still listed");
+    }
+
+    #[test]
+    fn search_never_matches_paths_in_private_items() {
+        let mut item = secret(1, "hunter2");
+        item.files.push(r"C:\Users\Alice\private.txt".into());
+        let mut s = ClipStore::new(10);
+        s.add(item);
+        assert!(s.search("private.txt", None).is_empty());
+        assert!(s.search(r"C:\Users\Alice", None).is_empty());
         assert_eq!(s.search("", None).len(), 1, "still listed");
     }
 
