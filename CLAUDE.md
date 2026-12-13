@@ -78,7 +78,7 @@ comments and order stay.
 | `preview/` | Space on a file in Explorer |
 | `taskbar/` | the dock |
 | `settings/` | the Settings window |
-| `setup/`, `update/` | installing, package identity, removing; updates |
+| `setup/` | installing, package identity, removing |
 | `kept.rs`, `net.rs`, `log.rs`, `support.rs`, `autostart.rs` | small files in `data\`, web requests, debug output (never to disk), "this PC doesn't have that", starting with Windows |
 
 Every file starts with a `//!` comment saying what it is for. Read that first.
@@ -135,7 +135,7 @@ happens, the desktop briefly looks like a fullscreen window, so both look again
 once the windows have settled (`window/foreground.rs`, `TIMER_SETTLE` in
 `app.rs`, `taskbar/tuck.rs`).
 
-## Setup, identity, updates
+## Setup and identity
 
 There is **one exe with several jobs** (`src/setup/mod.rs`):
 
@@ -143,7 +143,6 @@ There is **one exe with several jobs** (`src/setup/mod.rs`):
 |---|---|
 | a name containing "setup", no arguments | the install window |
 | `--install-to <dir>` | installs silently, without setting up notifications |
-| `--update <dir>` | takes the place of the app in `<dir>` and starts it |
 | `--uninstall` | copies itself to the temp folder and continues there as `--uninstall-from <dir>` |
 | `--trust`, `--untrust` | as administrator: the certificate, nothing else |
 | `--settings`, `--watchdog <pid>` | opens Settings; see "The dock" |
@@ -167,33 +166,20 @@ gives it to the exe in its folder.
 - The setup runs in the downloads folder and asks for an administrator, so it
   loads DLLs only from System32 (`build.rs`, `setup::run`). Keep that.
 
-**Updates** (`src/update/`). 20 seconds after the start and then every ten
-minutes, the app reads `update.json` from the newest GitHub release. It holds
-the version, size, SHA-256 and an ECDSA P-256 signature over all three, checked
-with `res\update-key.txt`. A newer version is fetched, checked, and offered; it
-is installed only on a click.
-
-- `signed_text` in `update/offer.rs` and the text in `scripts\sign-update.ps1`
-  must stay the same.
-- To try updates without GitHub, build with `PIXELPERCH_FEED` set to an address
-  such as `http://127.0.0.1:8765/` and serve the two files there. `release.ps1`
-  clears that variable.
+**Updates are manual** for the setup build: download and run the latest
+`PixelPerch-Setup.exe` from GitHub Releases. Setup replaces the executable
+without changing the data folder. The app does not check for or download
+releases; the Microsoft Store manages updates for its copy.
 
 ## Making a release
 
 1. Everything committed, tests green, on the branch that is pushed.
-2. The update key is in `..\PixelPerch-Keys\update-key.txt`, next to the
-   repository, never inside it. **Never print, commit or upload it.** If it is
-   lost, installed copies can't be updated any more. Don't run `make-keys.ps1`
-   on a PC without it: that would make a different key.
-3. `scripts\release.ps1 -Version X.Y.Z -Notes "..." -Publish` (with `-Gh <path>`
+2. `scripts\release.ps1 -Version X.Y.Z -Notes "..." -Publish` (with `-Gh <path>`
    if the GitHub CLI isn't on `PATH`). It sets the version in `Cargo.toml`,
-   tests, builds, signs, commits, tags, pushes, and creates the release with
-   both files. Without `-Publish` it only fills `dist\`.
-4. If it stops after the tag was pushed, create the release by hand with the
-   files in `dist\`:
-   `gh release create vX.Y.Z dist\PixelPerch-Setup.exe dist\update.json --latest`.
-5. A release must always have both files, under exactly these names.
+   tests, builds, commits, tags, pushes, and publishes the installer and
+   portable zip. Without `-Publish` it only fills `dist\`.
+3. If it stops after the tag was pushed, publish the files in `dist\` by hand:
+   `gh release create vX.Y.Z dist\PixelPerch-Setup.exe dist\PixelPerch-portable-x64.zip --latest`.
 
 ## The Microsoft Store's copy
 
@@ -241,8 +227,8 @@ it.
 - **All data next to the exe**, in `data\`, with limits on its size. Private
   clipboard text and clipboard images are sealed with DPAPI; old image files
   are migrated on a background thread.
-- **Nothing goes online unasked** except the look for updates, which has a
-  switch. New services need a row in the README's "What goes online".
+- **No telemetry.** App requests are limited to the services listed in the
+  README's "What goes online". New services need a row there.
 - **No features that drive other apps' windows.** A tab with mute and end
   buttons for calls was built and taken out again: it broke with every update
   of the apps. Snap zones and a colour picker were declined too.
@@ -252,7 +238,6 @@ it.
 - **Screen time** knows apps by name and minutes only: no titles, no addresses.
   Background time counts only apps that were in front in the kept days (most of
   what runs is no app), never Windows' own, and only while someone is there.
-- **Updates are never silent** and always signed.
 - **Files are never overwritten** by the converter, and originals only read.
   Office is used in its own hidden process with macros off; an Office the user
   works in is left alone.
