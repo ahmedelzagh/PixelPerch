@@ -263,8 +263,9 @@ the Store has a folder of its own, which **Settings, Data & about** opens.
 
 Copies from password managers are encrypted, so only your Windows account can
 read them. You can also leave them out, in Settings. The copy from the Store
-leaves them out at first, and encrypts everything in this table except settings
-and pictures.
+leaves them out at first, and encrypts the stored text except settings.
+Screenshots, wallpapers, and settings are ordinary files. Clipboard pictures
+are encrypted for your Windows account in both copies.
 
 **Screen time** never leaves your PC. It counts only names of apps and minutes,
 not what you do in them. "Background" is how long an app ran behind another one,

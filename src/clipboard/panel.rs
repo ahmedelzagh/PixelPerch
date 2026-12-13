@@ -2,7 +2,8 @@
 //! files) with tabs, search, pin, delete, copy back and drag out.
 
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::io::Write;
+use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use windows::Win32::Foundation::HWND;
@@ -124,6 +125,110 @@ fn dir() -> PathBuf {
     d
 }
 
+fn drag_image_dir() -> PathBuf {
+    std::env::temp_dir()
+        .join("PixelPerch")
+        .join(format!("clipboard-{}", std::process::id()))
+}
+
+fn read_image(path: &Path) -> std::io::Result<Vec<u8>> {
+    let bytes = std::fs::read(path)?;
+    if super::secret::is_sealed_bytes(&bytes) {
+        super::secret::unseal_bytes(&bytes)
+            .ok_or_else(|| std::io::Error::other("clipboard image couldn't be decrypted"))
+    } else {
+        Ok(bytes)
+    }
+}
+
+fn write_image(path: &Path, png: &[u8]) -> std::io::Result<()> {
+    let bytes = super::secret::seal_bytes(png)
+        .ok_or_else(|| std::io::Error::other("Windows couldn't encrypt clipboard image"))?;
+    let tmp = path.with_extension("tmp");
+    std::fs::write(&tmp, bytes)?;
+    if let Err(e) = std::fs::rename(&tmp, path) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(e);
+    }
+    Ok(())
+}
+
+fn encrypt_legacy_images(images: &Path) -> std::io::Result<()> {
+    for entry in std::fs::read_dir(images)? {
+        let entry = entry?;
+        if !entry.file_type()?.is_file()
+            || entry.path().extension().and_then(|e| e.to_str()) != Some("png")
+        {
+            continue;
+        }
+        let path = entry.path();
+        let bytes = std::fs::read(&path)?;
+        if !super::secret::is_sealed_bytes(&bytes) {
+            write_image(&path, &bytes)?;
+        }
+    }
+    Ok(())
+}
+
+pub fn migrate_saved_images() {
+    let images = crate::config::data_dir().join("clipboard").join("images");
+    if let Err(e) = std::thread::Builder::new()
+        .name("clipboard-image-migration".into())
+        .spawn(move || {
+            if let Err(e) = encrypt_legacy_images(&images) && e.kind() != std::io::ErrorKind::NotFound {
+                log::debug(&format!("clipboard image migration failed: {e}"));
+            }
+        })
+    {
+        log::debug(&format!("clipboard image migration couldn't start: {e}"));
+    }
+}
+
+fn cleanup_drag_images() {
+    let dir = drag_image_dir();
+    let entries = match std::fs::read_dir(&dir) {
+        Ok(entries) => entries,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return,
+        Err(e) => {
+            log::debug(&format!("clipboard temp images couldn't be listed: {e}"));
+            return;
+        }
+    };
+    for entry in entries {
+        let entry = match entry {
+            Ok(entry) => entry,
+            Err(e) => {
+                log::debug(&format!("clipboard temp image couldn't be inspected: {e}"));
+                continue;
+            }
+        };
+        let name = entry.file_name();
+        if entry.file_type().is_ok_and(|t| t.is_file())
+            && name.to_string_lossy().starts_with("image-")
+            && name.to_string_lossy().ends_with(".png")
+            && let Err(e) = std::fs::remove_file(entry.path())
+        {
+            log::debug(&format!("clipboard temp image couldn't be removed: {e}"));
+        }
+    }
+}
+
+fn create_drag_image(id: u64, png: &[u8]) -> std::io::Result<PathBuf> {
+    let dir = drag_image_dir();
+    std::fs::create_dir_all(&dir)?;
+    let path = dir.join(format!("image-{}-{id}.png", std::process::id()));
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&path)?;
+    if let Err(e) = file.write_all(png) {
+        drop(file);
+        let _ = std::fs::remove_file(&path);
+        return Err(e);
+    }
+    Ok(path)
+}
+
 fn file_name(path: &str) -> &str {
     path.rsplit(['\\', '/']).next().unwrap_or(path)
 }
@@ -146,7 +251,9 @@ pub struct ClipPanel {
 impl ClipPanel {
     pub fn new() -> Self {
         let max = crate::config::ClipboardCfg::default().max_items;
-        let store = ClipStore::load(&dir().join("history.json"), max);
+        let folder = dir();
+        cleanup_drag_images();
+        let store = ClipStore::load(&folder.join("history.json"), max);
         let next_id = store.items.iter().map(|i| i.id).max().unwrap_or(0) + 1;
         ClipPanel {
             store,
@@ -224,7 +331,7 @@ impl ClipPanel {
                     }
                 };
                 let name = format!("{id}.png");
-                if let Err(e) = std::fs::write(dir().join("images").join(&name), &png) {
+                if let Err(e) = write_image(&dir().join("images").join(&name), &png) {
                     log::debug(&format!("clipboard image save failed: {e}"));
                     return;
                 }
@@ -247,10 +354,19 @@ impl ClipPanel {
         }
         let Some(item) = self.store.items.iter().find(|i| i.id == id) else { return };
         let bmp = match (&item.kind, &item.image_file, item.files.first()) {
-            (ClipKind::Image, Some(f), _) => std::fs::read(dir().join("images").join(f))
-                .ok()
-                .and_then(|b| decode_art(dev, &b, THUMB_PX).ok())
-                .map(|a| a.bitmap),
+            (ClipKind::Image, Some(f), _) => match read_image(&dir().join("images").join(f)) {
+                Ok(bytes) => match decode_art(dev, &bytes, THUMB_PX) {
+                    Ok(a) => Some(a.bitmap),
+                    Err(e) => {
+                        log::debug(&format!("clipboard image couldn't be decoded: {e}"));
+                        None
+                    }
+                },
+                Err(e) => {
+                    log::debug(&format!("clipboard image couldn't be read: {e}"));
+                    None
+                }
+            },
             (ClipKind::Files, _, Some(path)) => exe_icon(dev, path).ok(),
             _ => None,
         };
@@ -271,7 +387,7 @@ impl ClipPanel {
             ClipKind::Files => watch::write(hwnd, Payload::Files(&item.files)),
             ClipKind::Image => {
                 let Some(f) = &item.image_file else { return false };
-                match std::fs::read(dir().join("images").join(f)) {
+                match read_image(&dir().join("images").join(f)) {
                     Ok(png) => match imaging::png_to_dib(&png) {
                         Ok(dib) => watch::write(hwnd, Payload::Image { png: &png, dib: &dib }),
                         Err(e) => Err(e),
@@ -300,13 +416,38 @@ impl ClipPanel {
 
     fn drag_out(&mut self, id: u64) {
         let Some(item) = self.store.items.iter().find(|i| i.id == id).cloned() else { return };
-        let image_path: Vec<String> =
-            item.image_file.iter().map(|f| dir().join("images").join(f).to_string_lossy().into_owned()).collect();
+        let temp_image = if item.kind == ClipKind::Image {
+            let Some(file) = &item.image_file else { return };
+            let png = match read_image(&dir().join("images").join(file)) {
+                Ok(png) => png,
+                Err(e) => {
+                    log::debug(&format!("clipboard image couldn't be read for dragging: {e}"));
+                    return;
+                }
+            };
+            match create_drag_image(id, &png) {
+                Ok(path) => Some(path),
+                Err(e) => {
+                    log::debug(&format!("clipboard image temp file couldn't be created: {e}"));
+                    return;
+                }
+            }
+        } else {
+            None
+        };
+        let image_path: Vec<String> = temp_image
+            .as_ref()
+            .map(|p| p.to_string_lossy().into_owned())
+            .into_iter()
+            .collect();
         let res = match item.kind {
             ClipKind::Text | ClipKind::Link => dragout::drag(DragPayload::Text(item.text.as_deref().unwrap_or("")), DROPEFFECT_COPY),
             ClipKind::Files => dragout::drag(DragPayload::Files(&item.files), DROPEFFECT_COPY),
             ClipKind::Image => dragout::drag(DragPayload::Files(&image_path), DROPEFFECT_COPY),
         };
+        if let Some(path) = temp_image && let Err(e) = std::fs::remove_file(path) {
+            log::debug(&format!("clipboard temp image couldn't be removed: {e}"));
+        }
         if let Err(e) = res {
             log::debug(&format!("drag out failed: {e}"));
         }
@@ -614,6 +755,35 @@ fn overlaps(a: RectF, b: RectF) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn legacy_clipboard_images_are_encrypted_in_place() {
+        let images = crate::kept::test_file("clipboard-image-encryption").with_extension("images");
+        let _ = std::fs::remove_dir_all(&images);
+        std::fs::create_dir_all(&images).unwrap();
+        let path = images.join("1.png");
+        let png = b"\x89PNG\r\n\x1a\nlegacy image";
+        std::fs::write(&path, png).unwrap();
+
+        encrypt_legacy_images(&images).unwrap();
+        let sealed = std::fs::read(&path).unwrap();
+        assert!(super::super::secret::is_sealed_bytes(&sealed));
+        assert!(!sealed.windows(png.len()).any(|part| part == png));
+        assert_eq!(read_image(&path).unwrap(), png);
+        encrypt_legacy_images(&images).unwrap();
+        assert_eq!(std::fs::read(&path).unwrap(), sealed);
+
+        std::fs::remove_dir_all(images).unwrap();
+    }
+
+    #[test]
+    fn dragged_images_use_a_temporary_copy_outside_the_data_folder() {
+        let png = b"\x89PNG\r\n\x1a\nimage for a drag";
+        let path = create_drag_image(99, png).unwrap();
+        assert!(!path.starts_with(crate::config::data_dir()));
+        assert_eq!(std::fs::read(&path).unwrap(), png);
+        std::fs::remove_file(&path).unwrap();
+    }
 
     #[test]
     fn relative_times_read_naturally() {

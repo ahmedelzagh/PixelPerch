@@ -239,7 +239,8 @@ it.
   dependencies. `scripts\measure.ps1` measures; results go into
   `docs\footprint.md`.
 - **All data next to the exe**, in `data\`, with limits on its size. Private
-  clipboard text is sealed with DPAPI.
+  clipboard text and clipboard images are sealed with DPAPI; old image files
+  are migrated on a background thread.
 - **Nothing goes online unasked** except the look for updates, which has a
   switch. New services need a row in the README's "What goes online".
 - **No features that drive other apps' windows.** A tab with mute and end

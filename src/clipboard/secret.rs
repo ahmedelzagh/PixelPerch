@@ -1,5 +1,5 @@
-//! Private clipboard text is sealed with Windows DPAPI (per user account)
-//! before it touches the disk; another account or PC can't read it.
+//! Private clipboard text and images are sealed with Windows DPAPI (per user
+//! account) before they touch the disk; another account or PC can't read them.
 
 use windows::Win32::Foundation::{HLOCAL, LocalFree};
 use windows::Win32::Security::Cryptography::{
@@ -7,6 +7,7 @@ use windows::Win32::Security::Cryptography::{
 };
 
 const PREFIX: &str = "dpapi:";
+const BYTES_PREFIX: &[u8] = b"pixelperch-dpapi-v1\0";
 
 fn blob(b: &[u8]) -> CRYPT_INTEGER_BLOB {
     CRYPT_INTEGER_BLOB { cbData: b.len() as u32, pbData: b.as_ptr() as *mut u8 }
@@ -52,6 +53,22 @@ pub fn unseal(sealed: &str) -> Option<String> {
     String::from_utf8(protect(&bytes, false)?).ok()
 }
 
+pub fn seal_bytes(bytes: &[u8]) -> Option<Vec<u8>> {
+    let protected = protect(bytes, true)?;
+    let mut sealed = Vec::with_capacity(BYTES_PREFIX.len() + protected.len());
+    sealed.extend_from_slice(BYTES_PREFIX);
+    sealed.extend_from_slice(&protected);
+    Some(sealed)
+}
+
+pub fn is_sealed_bytes(bytes: &[u8]) -> bool {
+    bytes.starts_with(BYTES_PREFIX)
+}
+
+pub fn unseal_bytes(sealed: &[u8]) -> Option<Vec<u8>> {
+    protect(sealed.strip_prefix(BYTES_PREFIX)?, false)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -73,5 +90,18 @@ mod tests {
         let tail = if s.ends_with("00") { "ff" } else { "00" };
         s.replace_range(s.len() - 2.., tail);
         assert_eq!(unseal(&s), None);
+    }
+
+    #[test]
+    fn image_bytes_are_sealed_and_reject_tampering() {
+        let image = b"\x89PNG\r\n\x1a\nprivate pixels";
+        let sealed = seal_bytes(image).unwrap();
+        assert!(is_sealed_bytes(&sealed));
+        assert!(!sealed.windows(image.len()).any(|part| part == image));
+        assert_eq!(unseal_bytes(&sealed).as_deref(), Some(image.as_slice()));
+
+        let mut tampered = sealed;
+        *tampered.last_mut().unwrap() ^= 1;
+        assert_eq!(unseal_bytes(&tampered), None);
     }
 }

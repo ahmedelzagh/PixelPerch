@@ -29,7 +29,8 @@ In the copy from the Microsoft Store, text that is kept (clipboard, notes,
 reminders, screen time, the shelf and Search) is encrypted for your Windows
 account. Copies from password managers are left out unless you switch them on.
 In the copy from GitHub, copies from password managers are encrypted, and you
-can leave them out. Pictures and settings are ordinary files in both.
+can leave them out. Clipboard pictures are encrypted for your Windows account
+in both copies. Other pictures and settings are ordinary files.
 
 ## What goes online
 
