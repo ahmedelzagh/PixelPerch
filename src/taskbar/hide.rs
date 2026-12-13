@@ -268,12 +268,13 @@ mod tests {
     }
 
     #[test]
-    fn start_or_search_brings_the_dock_out_even_over_a_game() {
+    fn start_or_search_shows_over_windows_but_not_fullscreen() {
         for cover in [Cover::Window, Cover::Fullscreen] {
             let h = Hiding::default().set_cover(cover, false);
             assert_ne!(h.place(), Place::Out, "{cover:?}");
             let open = h.set_panel(true, false);
-            assert_eq!(open.place(), Place::Out, "{cover:?}");
+            let expected = if cover == Cover::Fullscreen { Place::Gone } else { Place::Out };
+            assert_eq!(open.place(), expected, "{cover:?}");
             // The windows changing under Start keep it out.
             assert_eq!(open.set_cover(Cover::Window, false).place(), Place::Out, "{cover:?}");
             // Closed with the pointer away: the dock goes back.

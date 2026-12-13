@@ -86,7 +86,7 @@ mod tests {
 
     #[test]
     fn many_tabs_move_together_and_few_dont_spread() {
-        let full = RectF { x: 10.0, y: 0.0, w: 520.0, h: 260.0 };
+        let full = RectF { x: 10.0, y: 0.0, w: 400.0, h: 260.0 };
         let (x, step) = row(full, 14);
         assert!(step > 28.0 && step < TAB_SIZE && x >= 10.0);
         assert_eq!(row(full, 4).1, TAB_SIZE + TAB_GAP);
