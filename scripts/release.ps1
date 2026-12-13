@@ -17,7 +17,7 @@ $root = Split-Path $PSScriptRoot
 if (Test-Path 'E:\Rust\cargo\bin') {
     $env:RUSTUP_HOME = 'E:\Rust\rustup'; $env:CARGO_HOME = 'E:\Rust\cargo'
     $env:Path = "E:\Rust\cargo\bin;$env:Path"
-    $env:TEMP = Join-Path $root '.tmp'; $env:TMP = $env:TEMP
+    $env:TEMP = 'E:\Rust\tmp'; $env:TMP = $env:TEMP
     $env:CARGO_TARGET_DIR = 'E:\Rust\PixelPerch-target'
 }
 function Step([string]$what, [scriptblock]$do) {
