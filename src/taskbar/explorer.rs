@@ -249,10 +249,12 @@ impl Drop for Keeper {
 }
 
 unsafe extern "system" fn on_show(_hook: HWINEVENTHOOK, _event: u32, hwnd: HWND, object: i32, child: i32, _thread: u32, _time: u32) {
+    if object != OBJID_WINDOW.0 || child != 0 {
+        return;
+    }
     let class = winwatch::class_of(hwnd);
     let monitors = if HIDE_SECONDARY_TRAYS.load(Ordering::Relaxed) { BarMonitors::All } else { BarMonitors::Primary };
-    let should_hide = taskbar_in_scope(&class, monitors);
-    if object == OBJID_WINDOW.0 && child == 0 && should_hide {
+    if taskbar_in_scope(&class, monitors) {
         // Not `ShowWindowAsync`: a hide still on its way could overtake
         // `restore`.
         unsafe {

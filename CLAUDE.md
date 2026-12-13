@@ -91,12 +91,14 @@ Every file starts with a `//!` comment saying what it is for. Read that first.
   and fades; the bars get it from the config, popups from the thread-local
   `taskbar::pace()`, the zoom from `Lens::step(pace)`.
 
-- **Hiding Windows' taskbar** (`explorer.rs`): it is set to auto-hide and its
-  windows are hidden. What it was before goes into `data\taskbar-hidden.txt`
-  *first*, so every way out can restore it: quitting, the next start, and the
-  watchdog (`--watchdog <pid>`, a second copy of the exe that waits for the
-  first to end). Never change this order. Explorer shows its bar again whenever
-  it likes, so a hook (`Keeper`) hides it at once; it must end before `restore`.
+- **Hiding Windows' taskbar** (`explorer.rs`): `all` sets auto-hide and hides
+  every taskbar; `primary` hides only the main taskbar and leaves the
+  system-wide auto-hide setting and secondary bars alone. The mode and original
+  setting go into `data\taskbar-hidden.txt` *first*, so quitting, the next
+  start, and the watchdog (`--watchdog <pid>`, a second copy of the exe that
+  waits for the first to end) can restore it. Never change this order. Explorer
+  shows its bar again whenever it likes, so a hook (`Keeper`) hides only the
+  selected taskbars at once; it must end before `restore`.
 - **Calling a tucked dock** (`tuck.rs`, `hide.rs`): its window is then a strip of
   2 px, at the bottom along the whole edge. The time runs from the first touch,
   never from the last move.
