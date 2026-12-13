@@ -1,13 +1,22 @@
 //! Monitor enumeration (Win32) plus pure monitor selection and fullscreen detection.
 
+use std::collections::HashMap;
+use std::sync::{Mutex, OnceLock};
+
 use windows::Win32::Foundation::{LPARAM, RECT};
 use windows::Win32::Graphics::Gdi::{EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITORINFOEXW};
-use windows::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
-use windows::Win32::UI::WindowsAndMessaging::MONITORINFOF_PRIMARY;
-use windows::core::BOOL;
+use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows::Win32::UI::HiDpi::GetDpiForWindow;
+use windows::Win32::UI::WindowsAndMessaging::{
+    CreateWindowExW, DestroyWindow, MONITORINFOF_PRIMARY, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
+};
+use windows::core::{BOOL, w};
 
 use crate::config::FollowMode;
 use crate::layout::RectI;
+use crate::log;
+
+static DPI_CACHE: OnceLock<Mutex<HashMap<String, f32>>> = OnceLock::new();
 
 /// All connected monitors with their full rectangles and DPI scale.
 pub fn enumerate() -> Vec<MonitorInfo> {
@@ -44,22 +53,99 @@ pub fn work_area(screen: RectI) -> Option<RectI> {
 }
 
 pub fn info_for(h: HMONITOR) -> Option<MonitorInfo> {
-    unsafe {
+    let (id, rect, primary) = unsafe {
         let mut mi = MONITORINFOEXW::default();
         mi.monitorInfo.cbSize = size_of::<MONITORINFOEXW>() as u32;
         if !GetMonitorInfoW(h, &mut mi as *mut _ as *mut _).as_bool() {
             return None;
         }
-        let (mut dx, mut dy) = (96u32, 96u32);
-        let _ = GetDpiForMonitor(h, MDT_EFFECTIVE_DPI, &mut dx, &mut dy);
         let r = mi.monitorInfo.rcMonitor;
         let name_len = mi.szDevice.iter().position(|&c| c == 0).unwrap_or(mi.szDevice.len());
-        Some(MonitorInfo {
-            id: String::from_utf16_lossy(&mi.szDevice[..name_len]),
-            rect: RectI { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
-            scale: dx as f32 / 96.0,
-            primary: mi.monitorInfo.dwFlags & MONITORINFOF_PRIMARY != 0,
-        })
+        (
+            String::from_utf16_lossy(&mi.szDevice[..name_len]),
+            RectI { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
+            mi.monitorInfo.dwFlags & MONITORINFOF_PRIMARY != 0,
+        )
+    };
+    let scale = scale_for_monitor(&id, rect);
+    Some(MonitorInfo { id, rect, scale, primary })
+}
+
+fn scale_for_monitor(id: &str, rect: RectI) -> f32 {
+    let cache = DPI_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    match cache.lock() {
+        Ok(cache) => {
+            if let Some(scale) = cache.get(id) {
+                return *scale;
+            }
+        }
+        Err(e) => log::debug(&format!("monitor DPI cache unavailable: {e}")),
+    }
+
+    let scale = probe_scale(rect).unwrap_or(1.0);
+    match cache.lock() {
+        Ok(mut cache) => {
+            cache.insert(id.to_string(), scale);
+        }
+        Err(e) => log::debug(&format!("monitor DPI cache unavailable: {e}")),
+    }
+    scale
+}
+
+/// A hidden window on the monitor gives the DPI API the right awareness context.
+fn probe_scale(rect: RectI) -> Option<f32> {
+    let instance = match unsafe { GetModuleHandleW(None) } {
+        Ok(instance) => instance,
+        Err(e) => {
+            log::debug(&format!("monitor DPI probe couldn't get the app instance: {e}"));
+            return None;
+        }
+    };
+    let hwnd = match unsafe {
+        CreateWindowExW(
+            WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
+            w!("Static"),
+            w!(""),
+            WS_POPUP,
+            rect.left,
+            rect.top,
+            1,
+            1,
+            None,
+            None,
+            Some(instance.into()),
+            None,
+        )
+    } {
+        Ok(hwnd) => hwnd,
+        Err(e) => {
+            log::debug(&format!("monitor DPI probe couldn't create a window: {e}"));
+            return None;
+        }
+    };
+    let dpi = unsafe { GetDpiForWindow(hwnd) };
+    if let Err(e) = unsafe { DestroyWindow(hwnd) } {
+        log::debug(&format!("monitor DPI probe window couldn't be destroyed: {e}"));
+    }
+    let scale = dpi_scale(dpi);
+    if scale.is_none() {
+        log::debug("monitor DPI probe returned zero");
+    }
+    scale
+}
+
+fn dpi_scale(dpi: u32) -> Option<f32> {
+    (dpi != 0).then_some(dpi as f32 / 96.0)
+}
+
+/// Display and DPI settings can change without changing a monitor's device id.
+pub fn invalidate_scale_cache() {
+    let Some(cache) = DPI_CACHE.get() else {
+        return;
+    };
+    match cache.lock() {
+        Ok(mut cache) => cache.clear(),
+        Err(e) => log::debug(&format!("monitor DPI cache unavailable: {e}")),
     }
 }
 
@@ -184,5 +270,12 @@ mod tests {
         assert!(!is_fullscreen(RectI { bottom: 1040, ..m }, m, "Chrome_WidgetWin_1"));
         let bigger = RectI { left: -8, top: -8, right: 1928, bottom: 1088 };
         assert!(is_fullscreen(bigger, m, "UnrealWindow"));
+    }
+
+    #[test]
+    fn dpi_scale_uses_the_window_dpi_as_a_fraction_of_96() {
+        assert_eq!(dpi_scale(120), Some(1.25));
+        assert_eq!(dpi_scale(96), Some(1.0));
+        assert_eq!(dpi_scale(0), None);
     }
 }

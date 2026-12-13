@@ -1576,6 +1576,7 @@ impl App {
                 Some(LRESULT(0))
             }
             WM_SETTINGCHANGE => {
+                monitors::invalidate_scale_cache();
                 // Transparency effects switched on/off: glass or dense tint.
                 self.set_island_theme();
                 if wparam.0 == SPI_SETDESKWALLPAPER.0 as usize {
@@ -1970,6 +1971,7 @@ impl App {
                 Some(LRESULT(0))
             }
             WM_DISPLAYCHANGE | WM_DPICHANGED => {
+                monitors::invalidate_scale_cache();
                 self.picker = None;
                 self.refresh_monitor();
                 self.on_foreground();
